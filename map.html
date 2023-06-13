@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<script
+			type="text/javascript"
+			src="//code.jquery.com/jquery-latest.min.js"
+		></script>
+		<script
+			type="text/javascript"
+			src="//hst-api.wialon.com/wsdk/script/wialon.js"
+		></script>
+	</head>
+	<body>
+		<!-- MAP STYLE-->
+		<style>
+			#map {
+				width: 100%;
+				height: 600px;
+			}
+			#log {
+				border: 1px solid #c6c6c6;
+				color: white; /* Set log text color to white */
+			}
+			.marker {
+				width: 32px;
+				height: 32px;
+				background-size: cover;
+			}
+		</style>
+
+		<!-- load map -->
+		<link
+			rel="stylesheet"
+			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
+		/>
+		<script src="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.js"></script>
+
+		<div id="map"></div>
+		<div id="log"></div>
+
+		<!-- MAP SCRIPT-->
+		<script type="text/javascript">
+			var map,
+				marker,
+				polyline,
+				mapWaypts = []; // global variables
+
+			// Print message to log
+			function msg(text) {
+				$("#log").prepend(text + "<br/>");
+			}
+
+			function init() {
+				var sess = wialon.core.Session.getInstance(); // get instance of current Session
+				var flags = wialon.item.Item.dataFlag.base;
+
+				sess.loadLibrary("itemIcon"); // load Icon Library
+				sess.updateDataFlags(
+					// load items to current session
+					[{ type: "type", data: "avl_unit", flags: flags, mode: 0 }], // items specification
+					function (code) {
+						// updateDataFlags callback
+						if (code) {
+							msg(wialon.core.Errors.getErrorText(code));
+							return;
+						} // exit if error code
+
+						var units = sess.getItems("avl_unit"); // get loaded 'avl_resource's items
+						if (!units || !units.length) {
+							msg("No units found");
+							return;
+						} // check if units found
+
+						for (var i = 0; i < units.length; i++) {
+							showUnit(units[i].getId()); // display all units on the map
+						}
+					}
+				);
+			}
+
+			async function showUnit(unitId) {
+				var sess = wialon.core.Session.getInstance(); // get instance of current Session
+				var flags = wialon.item.Unit.dataFlag.lastMessage;
+				var unit = null;
+				unit = sess.getItem(unitId);
+				sess.updateDataFlags(
+					[{ type: "id", data: unitId, flags: flags, mode: 1 }], // item specification
+					async function (code) {
+						if (code) {
+							msg(wialon.core.Errors.getErrorText(code));
+							return;
+						}
+
+						unit = wialon.core.Session.getInstance().getItem(unitId); // get unit by id
+						if (!unit) return; // exit if no unit
+						var position = unit.getPosition(); // get unit position
+						if (!position) return; // exit if no position
+						if (map) {
+							var icon = L.icon({
+								iconUrl: unit.getIconUrl(32),
+								iconAnchor: [16, 16],
+							});
+							if (!marker) {
+								marker = L.marker(
+									{ lat: position.y, lng: position.x },
+									{ icon: icon }
+								)
+									.addTo(map)
+									.bindPopup(`<p>${await getUnitInfo(unit)}</p>`); // create popup info for bus
+							} else {
+								marker.setLatLng({ lat: position.y, lng: position.x });
+								marker.setIcon(icon);
+							}
+							map.setView({ lat: position.y, lng: position.x }, 14); // Set map zoom level to 15
+
+							if (!polyline) {
+								polyline = L.polyline([{ lat: position.y, lng: position.x }], {
+									color: "blue",
+								}).addTo(map);
+							}
+						}
+
+						msg("Unit displayed: " + unit.getName());
+
+						unitEventID = unit.addListener("messageRegistered", showData); // register event when we will receive message
+					}
+				);
+			}
+
+			function showData(event) {
+				var data = event.getData(); // get data from event
+
+				if (!data.pos) return; // exit if no position
+
+				var appended = ""; // here we will put all required information
+				var position = {
+					// get unit position
+					x: data.pos.x,
+					y: data.pos.y,
+				};
+				appended += "Position (x: " + data.pos.x + "; y: " + data.pos.y + ")"; // printing position
+				if (data.t)
+					appended += ", time " + wialon.util.DateTime.formatTime(data.t, 1); // printing event time (return user time)
+				msg(appended); // writing to log message about this event
+
+				if (map) {
+					// check if map created
+					marker.setLatLng({ lat: position.y, lng: position.x });
+
+					if (polyline) {
+						polyline.addLatLng({ lat: position.y, lng: position.x });
+					}
+					map.setView({ lat: position.y, lng: position.x });
+				}
+			}
+
+			const geojson = {
+				type: "FeatureCollection",
+				features: [
+					{
+						type: "Feature",
+						geometry: {
+							type: "Point",
+							coordinates: [101.7, 3.056],
+						},
+						properties: {
+							title: "APU",
+							image: "image/apu.jpg",
+						},
+					},
+					{
+						type: "Feature",
+						geometry: {
+							type: "Point",
+							coordinates: [101.692805, 3.048179],
+						},
+						properties: {
+							title: "APIIT",
+							image: "image/apiit.jpg",
+						},
+					},
+
+					{
+						type: "Feature",
+						geometry: {
+							type: "Point",
+							coordinates: [101.6917, 3.05823],
+						},
+						properties: {
+							title: "LRT Bukit Jalil",
+							image: "image/lrt.jpg",
+						},
+					},
+
+					{
+						type: "Feature",
+						geometry: {
+							type: "Point",
+							coordinates: [101.70678, 3.0368],
+						},
+						properties: {
+							title: "Fortune Park Seri Kembangan",
+							image: "image/fortune.jpg",
+						},
+					},
+
+					{
+						type: "Feature",
+						geometry: {
+							type: "Point",
+							coordinates: [101.68905, 3.0691],
+						},
+						properties: {
+							title: "Mosque Sri Petaling",
+							image: "image/mosque.jpg",
+						},
+					},
+				],
+			};
+
+			function initMap() {
+				map = L.map("map").setView([101.7006, 3.0554], 14);
+				L.tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png", {
+					attribution: '&copy; <a href="http://gurtam.com">Gurtam</a>',
+				}).addTo(map);
+
+				for (const feature of geojson.features) {
+					const el = document.createElement("div");
+					el.className = "marker";
+					el.style.backgroundImage = `url(${feature.properties.image})`;
+
+					// Make a marker for each feature and add to the map
+					L.marker(
+						[feature.geometry.coordinates[1], feature.geometry.coordinates[0]],
+						{
+							icon: L.divIcon({
+								className: "custom-icon",
+								html: el.outerHTML,
+								iconSize: [32, 32],
+								iconAnchor: [16, 16],
+							}),
+						}
+					)
+						.addTo(map)
+						.bindPopup(`<h3>${feature.properties.title}</h3>`);
+				}
+			}
+
+			async function getUnitInfo(unit) {
+				// Print information about the unit
+				var text = "<div>'" + unit.getName() + "' selected. "; // Get unit name
+				var icon = unit.getIconUrl(32); // Get unit Icon URL
+				if (icon)
+					text = "<img class='icon' src='" + icon + "' alt='icon'/>" + text; // Add icon to message
+				var pos = unit.getPosition(); // Get unit position
+
+				if (pos) {
+					// Check if position data exists
+					var time = wialon.util.DateTime.formatTime(pos.t);
+					text +=
+						"<b>Last message</b> " +
+						time +
+						"<br/>" + // Add last message time
+						"<b>Position</b> " +
+						pos.x +
+						", " +
+						pos.y +
+						"<br/>" + // Add info about unit position
+						"<b>Speed</b> " +
+						pos.s; // Add info about unit speed
+
+					try {
+						// Find unit location using coordinates asynchronously
+						var location = await new Promise((resolve, reject) => {
+							wialon.util.Gis.getLocations(
+								[{ lon: pos.x, lat: pos.y }],
+								function (code, address) {
+									if (code) {
+										reject(wialon.core.Errors.getErrorText(code));
+									} else {
+										resolve(address);
+									}
+								}
+							);
+						});
+
+						// Update the message with the location information
+						text += "<br/><b>Location of unit</b>: " + location + "</div>";
+					} catch (error) {
+						console.error(error);
+					}
+				} else {
+					text += "<br/><b>Location of unit</b>: Unknown</div>";
+				}
+				alert(text);
+				return text;
+			}
+
+			$(document).ready(function () {
+				wialon.core.Session.getInstance().initSession(
+					"https://hst-api.wialon.com"
+				); // init session
+				wialon.core.Session.getInstance().loginToken(
+					"ff9282894325f1a14f50c669d90b4d943A7B9C7938D47CA0474876A6BEF02A30E6F2819E",
+					"", // try to login
+					function (code) {
+						// login callback
+						if (code) {
+							msg(wialon.core.Errors.getErrorText(code));
+							return;
+						}
+						msg("Logged successfully");
+						initMap();
+						init();
+					}
+				);
+			});
+		</script>
+	</body>
+</html>
