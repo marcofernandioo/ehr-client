@@ -110,9 +110,9 @@
 									.bindPopup(`<p>${await getUnitInfo(unit)}</p>`); // create popup info for bus
 							} else {
 								marker.setLatLng({ lat: position.y, lng: position.x });
+								l;
 								marker.setIcon(icon);
 							}
-							map.setView({ lat: position.y, lng: position.x }, 14); // Set map zoom level to 15
 
 							if (!polyline) {
 								polyline = L.polyline([{ lat: position.y, lng: position.x }], {
@@ -128,9 +128,8 @@
 				);
 			}
 
-			function showData(event) {
+			async function showData(event) {
 				var data = event.getData(); // get data from event
-
 				if (!data.pos) return; // exit if no position
 
 				var appended = ""; // here we will put all required information
@@ -147,11 +146,10 @@
 				if (map) {
 					// check if map created
 					marker.setLatLng({ lat: position.y, lng: position.x });
-
+					marker.setPopup(`<p>${await getUnitInfo(data.unit)}</p>`); // update the popup content
 					if (polyline) {
 						polyline.addLatLng({ lat: position.y, lng: position.x });
 					}
-					map.setView({ lat: position.y, lng: position.x });
 				}
 			}
 
@@ -221,7 +219,7 @@
 			};
 
 			function initMap() {
-				map = L.map("map").setView([101.7006, 3.0554], 14);
+				map = L.map("map").setView({ lng: 101.7006, lat: 3.0554 }, 14);
 				L.tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png", {
 					attribution: '&copy; <a href="http://gurtam.com">Gurtam</a>',
 				}).addTo(map);
@@ -245,12 +243,13 @@
 					)
 						.addTo(map)
 						.bindPopup(`<h3>${feature.properties.title}</h3>`);
+					feature.properties.marker = marker; // store the marker object in the feature properties
 				}
 			}
 
 			async function getUnitInfo(unit) {
 				// Print information about the unit
-				var text = "<div>'" + unit.getName() + "' selected. "; // Get unit name
+				var text = "<div><b>" + unit.getName() + "</b>"; // Get unit name
 				var icon = unit.getIconUrl(32); // Get unit Icon URL
 				if (icon)
 					text = "<img class='icon' src='" + icon + "' alt='icon'/>" + text; // Add icon to message
@@ -260,17 +259,17 @@
 					// Check if position data exists
 					var time = wialon.util.DateTime.formatTime(pos.t);
 					text +=
-						"<b>Last message</b> " +
+						"<br/>" + // Add unit name
+						"<b>Last message:</b> " +
 						time +
 						"<br/>" + // Add last message time
-						"<b>Position</b> " +
+						"<b>Position:</b> " +
 						pos.x +
 						", " +
 						pos.y +
 						"<br/>" + // Add info about unit position
-						"<b>Speed</b> " +
+						"<b>Speed:</b> " +
 						pos.s; // Add info about unit speed
-
 					try {
 						// Find unit location using coordinates asynchronously
 						var location = await new Promise((resolve, reject) => {
@@ -287,14 +286,51 @@
 						});
 
 						// Update the message with the location information
-						text += "<br/><b>Location of unit</b>: " + location + "</div>";
+						text += "<br/><b>Location of unit: </b>" + location + "</div>";
 					} catch (error) {
-						console.error(error);
+						console.log("Error finding location: ", error);
 					}
 				} else {
-					text += "<br/><b>Location of unit</b>: Unknown</div>";
+					text += "<br/><b>No position data available.</b></div>";
 				}
-				return text;
+				msg(time);
+				return text + updateETA({ lng: pos.x, lat: pos.y, speed: pos.s });
+			}
+
+			function updateETA(position) {
+				let eta = ""; // Initialize eta variable
+
+				for (const feature of geojson.features) {
+					// Calculate the ETA using the Haversine formula
+					const lat1 = position.lat;
+					const lon1 = position.lng;
+					const lat2 = feature.geometry.coordinates[1];
+					const lon2 = feature.geometry.coordinates[0];
+					const R = 6371; // Radius of the Earth in km
+					const dLat = ((lat2 - lat1) * Math.PI) / 180; // Convert to radians
+					const dLon = ((lon2 - lon1) * Math.PI) / 180; // Convert to radians
+					const a =
+						Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+						Math.cos((lat1 * Math.PI) / 180) *
+							Math.cos((lat2 * Math.PI) / 180) *
+							Math.sin(dLon / 2) *
+							Math.sin(dLon / 2);
+					const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+					const distance = R * c; // Distance in km
+
+					let etaMinutes = 0;
+					if (distance !== 0 && position.speed !== 0) {
+						const etaHours = distance / position.speed; // ETA in hours
+						etaMinutes = Math.round(etaHours * 60); // Rounded ETA in minutes
+					}
+
+					// Append the ETA data to the eta variable
+					eta +=
+						`<b>ETA ${feature.properties.title}:</b> ` +
+						`${etaMinutes} minutes<br/>`;
+				}
+
+				return eta; // Return the eta variable with all the data
 			}
 
 			$(document).ready(function () {
@@ -302,7 +338,7 @@
 					"https://hst-api.wialon.com"
 				); // init session
 				wialon.core.Session.getInstance().loginToken(
-					"ff9282894325f1a14f50c669d90b4d943A7B9C7938D47CA0474876A6BEF02A30E6F2819E",
+					"ff9282894325f1a14f50c669d90b4d943A7B9C7938D47CA0474876A6BEF02A30E6F2819E", //Find other place to login and provide the token dynamically
 					"", // try to login
 					function (code) {
 						// login callback
@@ -316,6 +352,11 @@
 					}
 				);
 			});
+
+			//Refresh webpage every 60 seconds to refresh new bus and bus info
+			setTimeout(function () {
+				location.reload();
+			}, 60000);
 		</script>
 	</body>
 </html>
