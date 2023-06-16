@@ -2,6 +2,9 @@
 <html>
 	<head>
 		<meta charset="utf-8" />
+		<title>Bus Tracking System</title>
+		<link rel="icon" type="image/ico" href="favicon.ico" />
+		<!-- Map -->
 		<script
 			type="text/javascript"
 			src="//code.jquery.com/jquery-latest.min.js"
@@ -10,41 +13,95 @@
 			type="text/javascript"
 			src="//hst-api.wialon.com/wsdk/script/wialon.js"
 		></script>
-	</head>
-	<body>
-		<!-- MAP STYLE-->
-		<style>
-			#map {
-				width: 100%;
-				height: 600px;
-			}
-			#log {
-				border: 1px solid #c6c6c6;
-				color: white; /* Set log text color to white */
-			}
-			.marker {
-				width: 32px;
-				height: 32px;
-				background-size: cover;
-			}
-		</style>
-
-		<!-- load map -->
+		<script
+			type="text/javascript"
+			src="https://geographiclib.sourceforge.io/scripts/geographiclib-geodesic.min.js"
+		></script>
+		<link rel="stylesheet" href="map.css" />
 		<link
 			rel="stylesheet"
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
+	</head>
+	<body>
+		<header>
+			<h1>APU Bus Tracking System</h1>
+		</header>
+
+		<!-- Sidebar -->
+		<div id="sidebar">
+			<div id="sidebar-content">
+				<div class="bus-info arrived">
+					<span>Bus Plate: ABC123</span>
+					<span>Time: 8:00 am</span>
+					<span>Status: Arrived</span>
+					<span>Location: LRT Bukit Jalil to APU</span>
+				</div>
+				<div class="bus-info departured">
+					<span>Bus Plate: DEF456</span>
+					<span>Time: 8:30 am</span>
+					<span>Status: Departured</span>
+					<span>Location: APU - APIIT</span>
+				</div>
+				<div class="bus-info delayed">
+					<span>Bus Plate: GHI789</span>
+					<span>Time: 9:00 am</span>
+					<span>Status: Delayed</span>
+					<span>Location: APU - Mosque</span>
+				</div>
+				<div class="bus-info incoming">
+					<span>Bus Plate: JKL012</span>
+					<span>Time: 9:00 am</span>
+					<span>Status: Incoming</span>
+					<span>Location: APU - LRT Bukit Jalil</span>
+				</div>
+				<div class="bus-info arrived">
+					<span>Bus Plate: MNO345</span>
+					<span>Status: Arrived</span>
+					<span>Time: 8:00 am</span>
+					<span>Location: APU - Fortune Park</span>
+				</div>
+				<!-- Add more bus-info divs if needed -->
+			</div>
+		</div>
+
+		<div id="toggle-button" onclick="toggleSidebar()">
+			<span></span>
+			<span></span>
+			<span></span>
+		</div>
+
+		<script>
+			function toggleSidebar() {
+				var sidebar = document.getElementById("sidebar");
+				var toggleButton = document.getElementById("toggle-button");
+
+				sidebar.classList.toggle("expanded");
+				toggleButton.classList.toggle("expanded");
+			}
+		</script>
+
+		<!-- Map Section -->
+		<!-- load map -->
 		<script src="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.js"></script>
 
 		<div id="map"></div>
 		<div id="log"></div>
 
-		<!-- MAP SCRIPT-->
 		<script type="text/javascript">
 			var map,
+				name,
 				marker,
 				polyline,
-				mapWaypts = []; // global variables
+				origin = "LRT", // Alter the origin of the bus here
+				destination = "APU", // Alter the destination of the bus here
+				nearestLocation,
+				totalTravelPosition = [],
+				travelledDistance = 0,
+				etaMinutes,
+				status = "Scheduled", // Status of the bus
+				mapWaypts = [],
+				geod = geodesic.Geodesic.WGS84;
 
 			// Print message to log
 			function msg(text) {
@@ -54,7 +111,6 @@
 			function init() {
 				var sess = wialon.core.Session.getInstance(); // get instance of current Session
 				var flags = wialon.item.Item.dataFlag.base;
-
 				sess.loadLibrary("itemIcon"); // load Icon Library
 				sess.updateDataFlags(
 					// load items to current session
@@ -65,7 +121,7 @@
 							msg(wialon.core.Errors.getErrorText(code));
 							return;
 						} // exit if error code
-
+						loadMessages(); // execute if items load succeed
 						var units = sess.getItems("avl_unit"); // get loaded 'avl_resource's items
 						if (!units || !units.length) {
 							msg("No units found");
@@ -79,14 +135,14 @@
 				);
 			}
 
-			async function showUnit(unitId) {
+			function showUnit(unitId) {
 				var sess = wialon.core.Session.getInstance(); // get instance of current Session
 				var flags = wialon.item.Unit.dataFlag.lastMessage;
 				var unit = null;
 				unit = sess.getItem(unitId);
 				sess.updateDataFlags(
 					[{ type: "id", data: unitId, flags: flags, mode: 1 }], // item specification
-					async function (code) {
+					function (code) {
 						if (code) {
 							msg(wialon.core.Errors.getErrorText(code));
 							return;
@@ -107,18 +163,31 @@
 									{ icon: icon }
 								)
 									.addTo(map)
-									.bindPopup(`<p>${await getUnitInfo(unit)}</p>`); // create popup info for bus
+									.bindPopup(
+										`<p>${getUnitInfo(
+											(name = unit.getName()),
+											position.x,
+											position.y,
+											position.s,
+											origin,
+											destination,
+											(etaMinutes = 60),
+											status
+										)}</p>`
+									); // create popup info for bus
 							} else {
 								marker.setLatLng({ lat: position.y, lng: position.x });
 								l;
 								marker.setIcon(icon);
 							}
 
-							if (!polyline) {
-								polyline = L.polyline([{ lat: position.y, lng: position.x }], {
-									color: "blue",
-								}).addTo(map);
-							}
+							// Draw polyline for new coordiante from current coordinate on map
+							//if (!polyline) {
+							//polyline = L.polyline([{ lat: position.y, lng: position.x }], {
+							//	color: "blue",
+							//});
+							//.addTo(map);
+							//}
 						}
 
 						msg("Unit displayed: " + unit.getName());
@@ -128,30 +197,157 @@
 				);
 			}
 
-			async function showData(event) {
+			function showData(event) {
 				var data = event.getData(); // get data from event
+
 				if (!data.pos) return; // exit if no position
 
 				var appended = ""; // here we will put all required information
-				var position = {
-					// get unit position
-					x: data.pos.x,
-					y: data.pos.y,
-				};
+
 				appended += "Position (x: " + data.pos.x + "; y: " + data.pos.y + ")"; // printing position
 				if (data.t)
 					appended += ", time " + wialon.util.DateTime.formatTime(data.t, 1); // printing event time (return user time)
 				msg(appended); // writing to log message about this event
 
+				var recordingDistance = false; // Flag to indicate if the bus is recording the distance
+				var currentPosition = L.latLng(data.pos.y, data.pos.x); // Current position of the bus
+				updateBusPosition(currentPosition);
+				function updateBusPosition(currentPosition) {
+					for (const feature of geojson.features) {
+						if (feature.properties.title == origin) {
+							var originPosition = L.latLng(
+								feature.geometry.coordinates[1],
+								feature.geometry.coordinates[0]
+							); // Coordinates of origin
+							var destinationPosition = L.latLng(
+								feature.properties[destination][1],
+								feature.properties[destination][0]
+							);
+							// Coordinates of destination
+							var totalDistance = feature.properties[destination][2]; // Distance between origin and destination
+						}
+					}
+					msg(
+						geod.Inverse(
+							originPosition.lat,
+							originPosition.lng,
+							currentPosition.lat,
+							currentPosition.lng
+						).s12 /
+							1000 +
+							" km" +
+							", " +
+							geod.Inverse(
+								destinationPosition.lat,
+								destinationPosition.lng,
+								currentPosition.lat,
+								currentPosition.lng
+							).s12 /
+								1000 +
+							" km"
+					);
+					!recordingDistance &&
+						geod.Inverse(
+							originPosition.lat,
+							originPosition.lng,
+							currentPosition.lat,
+							currentPosition.lng
+						).s12 /
+							1000 >
+							0.12 &&
+						geod.Inverse(
+							destinationPosition.lat,
+							destinationPosition.lng,
+							currentPosition.lat,
+							currentPosition.lng
+						).s12 /
+							1000 >
+							0.12;
+					{
+						recordingDistance = true;
+						msg(`The bus has departed from ${origin}`);
+						status = "Departured";
+					}
+
+					if (recordingDistance) {
+						totalTravelPosition.push(currentPosition); // Add the current position to the total travel position
+						// Calculate the distance travelled by the bus
+						for (var i = 1; i < totalTravelPosition.length; i++) {
+							travelledDistance +=
+								totalTravelPosition[i - 1].distanceTo(totalTravelPosition[i]) /
+								1000; // Convert distance to kilometers
+						}
+
+						msg("Total distance: " + travelledDistance + " km");
+
+						// Calculate the ETA based on the distance travelled by the bus
+						speed = data.pos.s; // Get the speed of the bus
+						if (speed !== 0) {
+							var eta = (totalDistance - travelledDistance) / speed; // ETA in hours
+							etaMinutes = Math.round(eta * 60); // Convert ETA to minutes
+						} else {
+							etaMinutes = 60; // Set ETA to 0 when the speed is 0
+						}
+
+						msg(`ETA: ${etaMinutes} minutes`);
+						msg("Distance travelled: " + travelledDistance + " km");
+						msg("Speed: " + speed + " km/h");
+					}
+
+					if (
+						geod.Inverse(
+							originPosition.lat,
+							originPosition.lng,
+							currentPosition.lat,
+							currentPosition.lng
+						).s12 /
+							1000 >
+							0.12 &&
+						geod.Inverse(
+							destinationPosition.lat,
+							destinationPosition.lng,
+							currentPosition.lat,
+							currentPosition.lng
+						).s12 /
+							1000 <
+							0.12
+					) {
+						// The bus has arrived at the destination point
+						//Reset the variables
+						recordingDistance = false;
+						nearestLocation = null;
+						totalTravelPosition = [];
+						travelledDistance = 0;
+						// Perform any necessary actions when the bus reaches the destination
+						msg("The bus has arrived at the destination point");
+						status = "Arrived";
+					}
+				}
 				if (map) {
 					// check if map created
-					marker.setLatLng({ lat: position.y, lng: position.x });
-					marker.setPopup(`<p>${await getUnitInfo(data.unit)}</p>`); // update the popup content
-					if (polyline) {
-						polyline.addLatLng({ lat: position.y, lng: position.x });
+					marker.setLatLng({ lat: data.pos.y, lng: data.pos.x });
+					marker.setPopupContent(
+						`<p>${getUnitInfo(
+							name,
+							data.pos.x,
+							data.pos.y,
+							data.pos.s,
+							origin,
+							destination,
+							etaMinutes,
+							status
+						)}</p>`
+					); // create popup info for bus
+					if (!polyline) {
+						polyline = L.polyline(totalTravelPosition, {
+							color: "red",
+						}).addTo(map);
+					} else {
+						polyline.setLatLngs(totalTravelPosition);
 					}
 				}
 			}
+			7090;
 
 			// Create popup for each location
 			const geojson = {
@@ -166,6 +362,10 @@
 						properties: {
 							title: "APU",
 							image: "image/apu.jpg",
+							APIIT: [101.692805, 3.048179, 1.5],
+							LRT: [101.6917, 3.05823, 3.9],
+							Mosque: [101.68905, 3.0691, 4.9],
+							Fortune: [101.70678, 3.0368, 7.6],
 						},
 					},
 					{
@@ -177,6 +377,10 @@
 						properties: {
 							title: "APIIT",
 							image: "image/apiit.jpg",
+							LRT: [101.6917, 3.05823, 2.1],
+							Mosque: [101.68905, 3.0691, 3.6],
+							Fortune: [101.70678, 3.0368, 4.9],
+							APU: [101.7, 3.056, 1.8],
 						},
 					},
 
@@ -187,8 +391,10 @@
 							coordinates: [101.6917, 3.05823],
 						},
 						properties: {
-							title: "LRT Bukit Jalil",
+							title: "LRT",
 							image: "image/lrt.jpg",
+							APIIT: [101.692805, 3.048179, 2.3],
+							APU: [101.7, 3.056, 4.3],
 						},
 					},
 
@@ -199,8 +405,10 @@
 							coordinates: [101.70678, 3.0368],
 						},
 						properties: {
-							title: "Fortune Park Seri Kembangan",
+							title: "Fortune",
 							image: "image/fortune.jpg",
+							APIIT: [101.692805, 3.048179, 4.2],
+							APU: [101.7, 3.056, 3.9],
 						},
 					},
 
@@ -211,8 +419,10 @@
 							coordinates: [101.68905, 3.0691],
 						},
 						properties: {
-							title: "Mosque Sri Petaling",
+							title: "Mosque",
 							image: "image/mosque.jpg",
+							APIIT: [101.692805, 3.048179, 3.5],
+							APU: [101.7, 3.056, 5.3],
 						},
 					},
 				],
@@ -243,120 +453,214 @@
 					)
 						.addTo(map)
 						.bindPopup(`<h3>${feature.properties.title}</h3>`);
-					feature.properties.marker = marker; // store the marker object in the feature properties
 				}
+
+				// Load the coordinate data from the text file
+				// and draw the polyline on the map
+				//fetch("coordinate.txt")
+				//	.then((response) => response.text())
+				//	.then((data) => {
+				//		const lines = data.trim().split("\n");
+				//		const coordinates = [];
+
+				//		lines.forEach((line) => {
+				//			const [longitude, latitude] = line.split("\t");
+				//			coordinates.push([parseFloat(latitude), parseFloat(longitude)]);
+				//		});
+
+				//		const polyline = L.polyline(coordinates, { color: "black" }).addTo(
+				//			map
+				//		);
+				//		map.fitBounds(polyline.getBounds());
+				//	})
+				//	.catch((error) => {
+				//		console.error(error);
+				//	});
 			}
 
-			async function getUnitInfo(unit) {
+			function getUnitInfo(
+				name,
+				lng,
+				lat,
+				speed,
+				origin,
+				destination,
+				etaMinutes,
+				status
+			) {
 				// Print information about the unit
-				var text = "<div><b>" + unit.getName() + "</b>"; // Get unit name
-				var icon = unit.getIconUrl(32); // Get unit Icon URL
-				if (icon)
-					text = "<img class='icon' src='" + icon + "' alt='icon'/>" + text; // Add icon to message
-				var pos = unit.getPosition(); // Get unit position
-
-				if (pos) {
-					// Check if position data exists
-					var time = wialon.util.DateTime.formatTime(pos.t);
-					text +=
-						"<br/>" + // Add unit name
-						"<b>Last message:</b> " +
-						time +
-						"<br/>" + // Add last message time
-						"<b>Position:</b> " +
-						pos.x +
-						", " +
-						pos.y +
-						"<br/>" + // Add info about unit position
-						"<b>Speed:</b> " +
-						pos.s; // Add info about unit speed
-					try {
-						// Find unit location using coordinates asynchronously
-						var location = await new Promise((resolve, reject) => {
-							wialon.util.Gis.getLocations(
-								[{ lon: pos.x, lat: pos.y }],
-								function (code, address) {
-									if (code) {
-										reject(wialon.core.Errors.getErrorText(code));
-									} else {
-										resolve(address);
-									}
-								}
-							);
-						});
-
-						// Update the message with the location information
-						text += "<br/><b>Location of unit: </b>" + location + "</div>";
-					} catch (error) {
-						console.log("Error finding location: ", error);
-					}
+				var text =
+					"<div><b>" +
+					name +
+					"</b>" +
+					"<br/>" + // Add unit name
+					"<b>Position:</b> " +
+					"lng:" +
+					lng +
+					", " +
+					"lat:" +
+					lat +
+					"<br/>" + // Add info about unit position
+					"<b>Speed:</b> " +
+					speed +
+					" km/h" +
+					"<br/>" + // Add info about unit speed
+					"<b>ETA </b> " +
+					origin +
+					"<b> to </b> " +
+					destination +
+					" = ";
+				if (etaMinutes >= 60) {
+					text += "No ETA available";
 				} else {
-					text += "<br/><b>No position data available.</b></div>";
+					text += etaMinutes + " minutes";
 				}
-				msg(time);
-				return text + updateETA({ lng: pos.x, lat: pos.y, speed: pos.s });
+				text += "<br/>" + "<b>Status: </b> " + status + "<br/>";
+				return text;
 			}
 
-			function updateETA(position) {
-				let eta = ""; // Initialize eta variable
+			function loadMessages() {
+				var sess = wialon.core.Session.getInstance(); // get instance of current Session
+				var to = sess.getServerTime(); // get ServerTime, it will be the end time
+				var from = to - 3600 * 24; // get begin time (end time - 24 hours in seconds)
 
-				for (const feature of geojson.features) {
-					// Calculate the ETA using the Haversine formula
-					const lat1 = position.lat;
-					const lon1 = position.lng;
-					const lat2 = feature.geometry.coordinates[1];
-					const lon2 = feature.geometry.coordinates[0];
-					const R = 6371; // Radius of the Earth in km
-					const dLat = ((lat2 - lat1) * Math.PI) / 180; // Convert to radians
-					const dLon = ((lon2 - lon1) * Math.PI) / 180; // Convert to radians
-					const a =
-						Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-						Math.cos((lat1 * Math.PI) / 180) *
-							Math.cos((lat2 * Math.PI) / 180) *
-							Math.sin(dLon / 2) *
-							Math.sin(dLon / 2);
-					const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-					const distance = R * c; // Distance in km
+				var units = sess.getItems("avl_unit"); // get all loaded 'avl_unit' items
+				if (!units || !units.length) {
+					msg("Units not found");
+					return;
+				} // check if units found
 
-					let etaMinutes = 0;
-					if (distance !== 0 && position.speed !== 0) {
-						const etaHours = distance / position.speed; // ETA in hours
-						etaMinutes = Math.round(etaHours * 60); // Rounded ETA in minutes
+				var ml = sess.getMessagesLoader(); // get messages loader object for the current session
+
+				units.forEach(function (unit) {
+					ml.loadInterval(
+						unit.getId(),
+						from,
+						to,
+						0, // Include position data flag
+						0,
+						100,
+						function (code, data) {
+							// loadInterval callback
+							if (code) {
+								msg(wialon.core.Errors.getErrorText(code));
+								return;
+							} // exit if error code
+							else {
+								msg(data.count + " Messages for unit " + unit.getName());
+								var last60 =
+									data.count - 60 >= 0 ? data.count - 60 : data.count;
+								showMessages(last60, data.count);
+							} // print success message
+						}
+					);
+				});
+			}
+
+			function showMessages(from, to) {
+				var ml = wialon.core.Session.getInstance().getMessagesLoader(); // get messages loader object for current session
+				ml.getMessages(
+					from,
+					to, // get messages data for given indices
+					function (code, data) {
+						// getMessages callback
+						if (code) {
+							msg(wialon.core.Errors.getErrorText(code));
+							return;
+						} // exit if error code
+						else if (data.length === 0) {
+							// exit if no messages loaded
+							msg("Nothing to show. Load messages first");
+							return;
+						}
+						var from_index = from; // counter for display
+						var latLngs = []; // array to store polyline coordinates
+						for (var i = 0; i < data.length; i++) {
+							// display result cycle
+							var message = data[i];
+							var posX = message.pos.x;
+							var posY = message.pos.y;
+							var posS = message.pos.s;
+							if (map) {
+								var latLng = L.latLng(posY, posX);
+								latLngs.push(latLng);
+							}
+						}
+						if (latLngs.length > 0) {
+							for (const feature of geojson.features) {
+								if (feature.properties.title == origin) {
+									var startPoint = {
+										lng: feature.geometry.coordinates[0],
+										lat: feature.geometry.coordinates[1],
+									}; // Coordinates of origin
+								}
+							}
+
+							for (var i = 0; i < data.length; i++) {
+								var message = data[i];
+								var posX = message.pos.x;
+								var posY = message.pos.y;
+
+								var messageLatLng = L.latLng(posY, posX);
+								var distance =
+									geod.Inverse(
+										startPoint.lat,
+										startPoint.lng,
+										messageLatLng.lat,
+										messageLatLng.lng
+									).s12 / 1000;
+
+								if (distance < 0.1) {
+									nearestLocation = messageLatLng;
+								}
+							}
+
+							// Check if a nearest location was found
+							if (nearestLocation) {
+								// Find the index of the nearest location in the latLngs array
+								var nearestLocationIndex = latLngs.findIndex(function (latLng) {
+									return latLng.equals(nearestLocation);
+								});
+								msg("Nearest location: " + nearestLocation);
+								// Extract the locations between the nearest location and the end of the latLngs array
+								totalTravelPosition = latLngs.slice(nearestLocationIndex);
+								if (!polyline) {
+									polyline = L.polyline(totalTravelPosition, {
+										color: "red",
+									}).addTo(map);
+								} else {
+									polyline.setLatLngs(totalTravelPosition);
+								}
+							}
+						}
+						msg(data.length + " messages shown from " + from + " to " + to); // Print message to log
 					}
-
-					// Append the ETA data to the eta variable
-					eta +=
-						`<b>ETA ${feature.properties.title}:</b> ` +
-						`${etaMinutes} minutes<br/>`;
-				}
-
-				return eta; // Return the eta variable with all the data
+				);
 			}
 
+			// execute when DOM ready
 			$(document).ready(function () {
 				wialon.core.Session.getInstance().initSession(
 					"https://hst-api.wialon.com"
 				); // init session
+				// For more info about how to generate token check
+				// http://sdk.wialon.com/playground/demo/app_auth_token
 				wialon.core.Session.getInstance().loginToken(
-					"ff9282894325f1a14f50c669d90b4d943A7B9C7938D47CA0474876A6BEF02A30E6F2819E", //Find other place to login and provide the token dynamically
+					"ff9282894325f1a14f50c669d90b4d943A7B9C7938D47CA0474876A6BEF02A30E6F2819E",
 					"", // try to login
 					function (code) {
 						// login callback
+						// if error code - print error message
 						if (code) {
 							msg(wialon.core.Errors.getErrorText(code));
 							return;
 						}
 						msg("Logged successfully");
 						initMap();
-						init();
+						init(); // when login suceed then run init() function
 					}
 				);
 			});
-
-			//Refresh webpage every 60 seconds to refresh new bus and bus info
-			setTimeout(function () {
-				location.reload();
-			}, 60000);
 		</script>
 	</body>
 </html>
