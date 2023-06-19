@@ -22,6 +22,22 @@
 			rel="stylesheet"
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
+		<script>
+			// Declare a global variable to store busPlate
+			var map,
+				busPlate,
+				marker,
+				polyline,
+				origin = "APU", // Alter the origin of the bus here
+				destination = "LRT", // Alter the destination of the bus here
+				nearestLocation,
+				totalTravelPosition = [],
+				travelledDistance = 0,
+				etaMinutes = "No ETA available",
+				status = "Scheduled", // Status of the bus
+				mapWaypts = [],
+				geod = geodesic.Geodesic.WGS84;
+		</script>
 	</head>
 	<body>
 		<header>
@@ -31,36 +47,42 @@
 		<!-- Sidebar -->
 		<div id="sidebar">
 			<div id="sidebar-content">
-				<div class="bus-info arrived">
-					<span>Bus Plate: ABC123</span>
-					<span>Time: 8:00 am</span>
-					<span>Status: Arrived</span>
-					<span>Location: LRT Bukit Jalil to APU</span>
-				</div>
-				<div class="bus-info departured">
-					<span>Bus Plate: DEF456</span>
-					<span>Time: 8:30 am</span>
-					<span>Status: Departured</span>
-					<span>Location: APU - APIIT</span>
-				</div>
-				<div class="bus-info delayed">
-					<span>Bus Plate: GHI789</span>
-					<span>Time: 9:00 am</span>
-					<span>Status: Delayed</span>
-					<span>Location: APU - Mosque</span>
-				</div>
-				<div class="bus-info incoming">
-					<span>Bus Plate: JKL012</span>
-					<span>Time: 9:00 am</span>
-					<span>Status: Incoming</span>
-					<span>Location: APU - LRT Bukit Jalil</span>
-				</div>
-				<div class="bus-info arrived">
-					<span>Bus Plate: MNO345</span>
-					<span>Status: Arrived</span>
-					<span>Time: 8:00 am</span>
-					<span>Location: APU - Fortune Park</span>
-				</div>
+				<script>
+					function updateSidebar(
+						busPlate,
+						status,
+						etaMinutes,
+						origin,
+						destination
+					) {
+						if (etaMinutes != "No ETA available") {
+							if (etaMinutes >= 60) {
+								etaMinutes = "No ETA available";
+							} else {
+								etaMinutes = etaMinutes + " minutes";
+							}
+						}
+						const sidebarContent = `
+						  <div class="bus-info-${status}">
+							<span><b>Bus Plate: </b>${busPlate}</span></br>
+							<span><b>Status: </b>${status}</span></br>
+							<span><b>ETA: </b>${etaMinutes}</span></br>
+							<span><b>Location: </b>${origin} to ${destination}</span>
+						  </div>
+
+						  <div class="bus-info-Arrived">
+							<span><b>Bus Plate: </b>DEF 123</span></br>
+							<span><b>Status: </b>Arrived</span></br>
+							<span><b>ETA: </b>0 minutes</span></br>
+							<span><b>Location: </b>LRT to APU</span>
+						  </div>
+						`;
+
+						// Update the sidebar content
+						document.getElementById("sidebar-content").innerHTML =
+							sidebarContent;
+					}
+				</script>
 				<!-- Add more bus-info divs if needed -->
 			</div>
 		</div>
@@ -88,21 +110,7 @@
 		<div id="map"></div>
 		<div id="log"></div>
 
-		<script type="text/javascript">
-			var map,
-				name,
-				marker,
-				polyline,
-				origin = "LRT", // Alter the origin of the bus here
-				destination = "APU", // Alter the destination of the bus here
-				nearestLocation,
-				totalTravelPosition = [],
-				travelledDistance = 0,
-				etaMinutes,
-				status = "Scheduled", // Status of the bus
-				mapWaypts = [],
-				geod = geodesic.Geodesic.WGS84;
-
+		<script>
 			// Print message to log
 			function msg(text) {
 				$("#log").prepend(text + "<br/>");
@@ -165,13 +173,13 @@
 									.addTo(map)
 									.bindPopup(
 										`<p>${getUnitInfo(
-											(name = unit.getName()),
+											(busPlate = unit.getName()),
 											position.x,
 											position.y,
 											position.s,
 											origin,
 											destination,
-											(etaMinutes = 60),
+											etaMinutes,
 											status
 										)}</p>`
 									); // create popup info for bus
@@ -180,6 +188,8 @@
 								l;
 								marker.setIcon(icon);
 							}
+							// Update the sidebar content
+							updateSidebar(busPlate, status, etaMinutes, origin, destination);
 
 							// Draw polyline for new coordiante from current coordinate on map
 							//if (!polyline) {
@@ -227,45 +237,29 @@
 							var totalDistance = feature.properties[destination][2]; // Distance between origin and destination
 						}
 					}
-					msg(
+					if (
+						!recordingDistance &&
 						geod.Inverse(
 							originPosition.lat,
 							originPosition.lng,
 							currentPosition.lat,
 							currentPosition.lng
 						).s12 /
-							1000 +
-							" km" +
-							", " +
-							geod.Inverse(
-								destinationPosition.lat,
-								destinationPosition.lng,
-								currentPosition.lat,
-								currentPosition.lng
-							).s12 /
-								1000 +
-							" km"
-					);
-					!recordingDistance &&
-						geod.Inverse(
-							originPosition.lat,
-							originPosition.lng,
-							currentPosition.lat,
-							currentPosition.lng
-						).s12 /
-							1000 >
-							0.12 &&
+							1000 >=
+							0.115 &&
 						geod.Inverse(
 							destinationPosition.lat,
 							destinationPosition.lng,
 							currentPosition.lat,
 							currentPosition.lng
 						).s12 /
-							1000 >
-							0.12;
-					{
+							1000 >=
+							0.115 &&
+						data.pos.s > 0
+					) {
 						recordingDistance = true;
-						msg(`The bus has departed from ${origin}`);
+						travelledDistance = 0;
+						msg(`The bus has departured from ${origin}`);
 						status = "Departured";
 					}
 
@@ -274,23 +268,46 @@
 						// Calculate the distance travelled by the bus
 						for (var i = 1; i < totalTravelPosition.length; i++) {
 							travelledDistance +=
-								totalTravelPosition[i - 1].distanceTo(totalTravelPosition[i]) /
-								1000; // Convert distance to kilometers
+								geod.Inverse(
+									totalTravelPosition[i - 1].lat,
+									totalTravelPosition[i - 1].lng,
+									totalTravelPosition[i].lat,
+									totalTravelPosition[i].lng
+								).s12 / 1000; // Convert distance to kilometers
 						}
-
-						msg("Total distance: " + travelledDistance + " km");
 
 						// Calculate the ETA based on the distance travelled by the bus
 						speed = data.pos.s; // Get the speed of the bus
-						if (speed !== 0) {
+						if (speed > 0) {
 							var eta = (totalDistance - travelledDistance) / speed; // ETA in hours
 							etaMinutes = Math.round(eta * 60); // Convert ETA to minutes
 						} else {
-							etaMinutes = 60; // Set ETA to 0 when the speed is 0
+							var eta = (totalDistance - travelledDistance) / 1; // ETA in hours
+							etaMinutes = Math.round(eta * 60); // Convert ETA to minutes
 						}
-
+						msg(
+							geod.Inverse(
+								originPosition.lat,
+								originPosition.lng,
+								currentPosition.lat,
+								currentPosition.lng
+							).s12 /
+								1000 +
+								" km" +
+								geod.Inverse(
+									destinationPosition.lat,
+									destinationPosition.lng,
+									currentPosition.lat,
+									currentPosition.lng
+								).s12 /
+									1000 +
+								" km"
+						);
 						msg(`ETA: ${etaMinutes} minutes`);
-						msg("Distance travelled: " + travelledDistance + " km");
+						msg(
+							"Number of Total Travel Position: " + totalTravelPosition.length
+						);
+						msg("Total Distance travelled: " + travelledDistance + " km");
 						msg("Speed: " + speed + " km/h");
 					}
 
@@ -301,16 +318,16 @@
 							currentPosition.lat,
 							currentPosition.lng
 						).s12 /
-							1000 >
-							0.12 &&
+							1000 >=
+							0.115 &&
 						geod.Inverse(
 							destinationPosition.lat,
 							destinationPosition.lng,
 							currentPosition.lat,
 							currentPosition.lng
 						).s12 /
-							1000 <
-							0.12
+							1000 <=
+							0.115
 					) {
 						// The bus has arrived at the destination point
 						//Reset the variables
@@ -319,8 +336,9 @@
 						totalTravelPosition = [];
 						travelledDistance = 0;
 						// Perform any necessary actions when the bus reaches the destination
-						msg("The bus has arrived at the destination point");
+						msg(`The bus has arrived at the ${destination}`);
 						status = "Arrived";
+						etaMinutes = 0;
 					}
 				}
 				if (map) {
@@ -328,7 +346,7 @@
 					marker.setLatLng({ lat: data.pos.y, lng: data.pos.x });
 					marker.setPopupContent(
 						`<p>${getUnitInfo(
-							name,
+							busPlate,
 							data.pos.x,
 							data.pos.y,
 							data.pos.s,
@@ -346,8 +364,10 @@
 						polyline.setLatLngs(totalTravelPosition);
 					}
 				}
+
+				// Update the sidebar content
+				updateSidebar(busPlate, status, etaMinutes, origin, destination);
 			}
-			7090;
 
 			// Create popup for each location
 			const geojson = {
@@ -357,15 +377,15 @@
 						type: "Feature",
 						geometry: {
 							type: "Point",
-							coordinates: [101.7, 3.056],
+							coordinates: [101.7005, 3.0558],
 						},
 						properties: {
 							title: "APU",
 							image: "image/apu.jpg",
 							APIIT: [101.692805, 3.048179, 1.5],
-							LRT: [101.6917, 3.05823, 3.9],
+							LRT: [101.6917, 3.05823, 3.2],
 							Mosque: [101.68905, 3.0691, 4.9],
-							Fortune: [101.70678, 3.0368, 7.6],
+							Fortune: [101.70678, 3.0368, 6.5],
 						},
 					},
 					{
@@ -377,10 +397,10 @@
 						properties: {
 							title: "APIIT",
 							image: "image/apiit.jpg",
-							LRT: [101.6917, 3.05823, 2.1],
-							Mosque: [101.68905, 3.0691, 3.6],
+							LRT: [101.6917, 3.05823, 4.7],
+							Mosque: [101.68905, 3.0691, 8.4],
 							Fortune: [101.70678, 3.0368, 4.9],
-							APU: [101.7, 3.056, 1.8],
+							APU: [101.7, 3.056, 2.1],
 						},
 					},
 
@@ -394,7 +414,7 @@
 							title: "LRT",
 							image: "image/lrt.jpg",
 							APIIT: [101.692805, 3.048179, 2.3],
-							APU: [101.7, 3.056, 4.3],
+							APU: [101.7, 3.056, 3.8],
 						},
 					},
 
@@ -422,7 +442,7 @@
 							title: "Mosque",
 							image: "image/mosque.jpg",
 							APIIT: [101.692805, 3.048179, 3.5],
-							APU: [101.7, 3.056, 5.3],
+							APU: [101.7, 3.056, 5.5],
 						},
 					},
 				],
@@ -479,7 +499,7 @@
 			}
 
 			function getUnitInfo(
-				name,
+				busPlate,
 				lng,
 				lat,
 				speed,
@@ -491,9 +511,9 @@
 				// Print information about the unit
 				var text =
 					"<div><b>" +
-					name +
+					busPlate +
 					"</b>" +
-					"<br/>" + // Add unit name
+					"<br/>" + // Add bus plate
 					"<b>Position:</b> " +
 					"lng:" +
 					lng +
@@ -510,11 +530,16 @@
 					"<b> to </b> " +
 					destination +
 					" = ";
-				if (etaMinutes >= 60) {
-					text += "No ETA available";
+				if (etaMinutes != "No ETA available") {
+					if (etaMinutes >= 60) {
+						text += "No ETA available";
+					} else {
+						text += etaMinutes + " minutes";
+					}
 				} else {
-					text += etaMinutes + " minutes";
+					text += etaMinutes;
 				}
+
 				text += "<br/>" + "<b>Status: </b> " + status + "<br/>";
 				return text;
 			}
@@ -547,7 +572,6 @@
 								return;
 							} // exit if error code
 							else {
-								msg(data.count + " Messages for unit " + unit.getName());
 								var last60 =
 									data.count - 60 >= 0 ? data.count - 60 : data.count;
 								showMessages(last60, data.count);
@@ -610,7 +634,7 @@
 										messageLatLng.lng
 									).s12 / 1000;
 
-								if (distance < 0.1) {
+								if (distance <= 0.1) {
 									nearestLocation = messageLatLng;
 								}
 							}
@@ -624,6 +648,17 @@
 								msg("Nearest location: " + nearestLocation);
 								// Extract the locations between the nearest location and the end of the latLngs array
 								totalTravelPosition = latLngs.slice(nearestLocationIndex);
+								for (var i = 1; i < totalTravelPosition.length; i++) {
+									travelledDistance +=
+										geod.Inverse(
+											totalTravelPosition[i - 1].lat,
+											totalTravelPosition[i - 1].lng,
+											totalTravelPosition[i].lat,
+											totalTravelPosition[i].lng
+										).s12 / 1000; // Convert distance to kilometers
+								}
+								msg("Total Distance travelled: " + travelledDistance + " km");
+
 								if (!polyline) {
 									polyline = L.polyline(totalTravelPosition, {
 										color: "red",
@@ -633,7 +668,15 @@
 								}
 							}
 						}
-						msg(data.length + " messages shown from " + from + " to " + to); // Print message to log
+						msg(
+							totalTravelPosition.length +
+								" from " +
+								data.length +
+								" messages shown from " +
+								from +
+								" to " +
+								to
+						); // Print message to log
 					}
 				);
 			}
