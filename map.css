@@ -8,35 +8,36 @@ body {
 
 header {
     color: #f2f2f2;
-    padding: 5px;
-    text-align: left;
+}
+
+#datetime {
+    color: #f2f2f2;
+    position: fixed;
+    top: 30px;
+    right: 10px;
+    font-size: 25px;
 }
 
 /* Sidebar */
 #sidebar {
     position: absolute;
     right: 0;
-  }
-  
-  #sidebar.expanded {
     height: 100vh;
-    width: 250px;
+    width: 15%;
     background-color: #121111;
-    transition: width 0.3s ease-in-out;
-    z-index: 9999;
   }
-  
+
 #sidebar-content {
     padding: 20px;
   }
   
-#sidebar-header {
+/*#sidebar-header {
     color: #32bff7;
     font-size: 12px;
     padding: 10px;
     margin-bottom: 10px;
     background-color: #3d3d3d;
-  }
+  }*/
   
 
 #title {
@@ -45,45 +46,20 @@ header {
     left: 20px;
 }
 
-#toggle-button {
-    position: absolute;
-    top: 30px;
-    right: 20px;
-    cursor: pointer;
-    z-index: 1;
-}
-
-#toggle-button span {
-    display: block;
-    width: 30px;
-    height: 5px;
-    background-color: #ffffff;
-    margin-bottom: 5px;
-    transition: transform 0.3s ease-in-out;
-}
-
-#toggle-button.expanded span:nth-child(1) {
-    transform: translateY(12px) rotate(45deg);
-}
-
-#toggle-button.expanded span:nth-child(2) {
-    opacity: 0;
-}
-
-#toggle-button.expanded span:nth-child(3) {
-    transform: translateY(-12px) rotate(-45deg);
-}
-
-#bus-info-Scheduled{
+#bus-info-Incoming{
     padding: 10px;
     margin-bottom: 10px;
+    border-style: solid;
+    border-width: 8px; 
     background-color: #333333;
     color: #ffffff;
 }
 
-#bus-info-Departured{
+#bus-info-Delayed{
     padding: 10px;
     margin-bottom: 10px;
+    border-style: solid;
+    border-width: 8px; 
     background-color: #ff0000;
     color: #ffffff;
 }
@@ -91,6 +67,8 @@ header {
 #bus-info-Arrived{
     padding: 10px;
     margin-bottom: 10px;
+    border-style: solid;
+    border-width: 8px; 
     background-color: #04ff00;
     color: #ffffff;
 }
@@ -102,7 +80,7 @@ header {
 
 /* Map */
 #map {
-    width: 100%;
+    width: 85%;
     height: 100vh;
 }
 #log {

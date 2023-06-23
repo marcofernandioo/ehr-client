@@ -23,19 +23,59 @@
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
 		<script>
+			function fetchAPI() {
+				fetch("https://api.apiit.edu.my/transix-v2/schedule/active")
+					.then((response) => response.json())
+					.then((data) => {
+						const trips = data.trips;
+
+						trips.forEach((trip) => {
+							const tripsBusAssigned =
+								trip.bus_assigned !== null
+									? trip.bus_assigned
+									: "No bus assigned";
+							const tripsTime = new Date(trip.time).toLocaleTimeString([], {
+								hour: "2-digit",
+								minute: "2-digit",
+								hour12: true,
+							});
+							const tripFromName = trip.trip_from.name;
+							const tripToName = trip.trip_to.name;
+
+							// Do something with the extracted data for each trip
+							msg(tripsBusAssigned);
+							msg(tripsTime);
+							msg(tripFromName);
+							msg(tripToName);
+							msg("----------");
+							// Iterate the busPlate in APU API to find the bus palte that match in the unit on the map
+							// DIsplay all the incoming trip data of the of the bus based on the current time
+						});
+					})
+					.catch((error) => {
+						msg("Error:", error);
+					});
+			}
+
+			fetchAPI();
+
+			//setInterval(fetchAPI, 60000); // Request the API every 1 minute
+
+			// Update the sidebar content every 1 minute
+
 			var map,
 				units = [],
 				markers = [], // Initialize the markers array
 				polyline,
-				origin = "LRT", // Alter the origin of the bus here
+				origin = "LRT", // Remove these 3 variables after fetch data from API.
 				destination = "APU", // Alter the destination of the bus here
+				schedule = "6:30 PM", // Alter the schedule of the bus here
 				nearestLocation,
 				totalTravelPositionOri = [],
 				etaMinutes = "No ETA available",
-				status = "Scheduled", // Status of the bus
+				status = "Incoming", // Status of the bus
 				mapWaypts = [],
-				geod = geodesic.Geodesic.WGS84,
-				count = 0;
+				geod = geodesic.Geodesic.WGS84;
 
 			// Demo purpose
 			var buses = [
@@ -43,37 +83,61 @@
 					busPlate: "ABC123",
 					origin: "APU",
 					destination: "LRT",
-					status: "Scheduled",
+					schedule: "4:00 AM",
+					status: "Incoming",
 					etaMinutes: "No ETA available",
 					speed: 60,
 					fileName: "APU_to_LRT.txt",
+					color: "blue",
+					count: 0,
 				},
 				{
 					busPlate: "DEF456",
 					origin: "LRT",
 					destination: "APU",
-					status: "Scheduled",
+					schedule: "4:00 PM",
+					status: "Incoming",
 					etaMinutes: "No ETA available",
 					speed: 50,
 					fileName: "LRT_to_APU.txt",
+					color: "green",
+					count: 1,
 				},
 				{
 					busPlate: "GHI789",
 					origin: "APIIT",
 					destination: "APU",
-					status: "Scheduled",
+					schedule: "4:00 PM",
+					status: "Incoming",
 					etaMinutes: "No ETA available",
 					speed: 40,
 					fileName: "APIIT_to_APU.txt",
+					color: "yellow",
+					count: 0,
 				},
 				{
 					busPlate: "JKL012",
 					origin: "LRT",
 					destination: "APIIT",
-					status: "Scheduled",
+					schedule: "4:00 PM",
+					status: "Incoming",
 					etaMinutes: "No ETA available",
 					speed: 55,
 					fileName: "LRT_to_APIIT.txt",
+					color: "purple",
+					count: 2,
+				},
+				{
+					busPlate: "XYZ789",
+					origin: "APU",
+					destination: "LRT",
+					schedule: "1:00 PM",
+					status: "Incoming",
+					etaMinutes: "No ETA available",
+					speed: 60,
+					fileName: "APU_to_LRT2.txt",
+					color: "pink",
+					count: 0,
 				},
 			];
 		</script>
@@ -82,6 +146,17 @@
 		<header>
 			<h1>APU Bus Tracking System</h1>
 		</header>
+		<div id="datetime"></div>
+
+		<script>
+			function updateDateTime() {
+				var now = new Date();
+				var dateTimeElement = document.getElementById("datetime");
+				dateTimeElement.innerHTML = now.toLocaleString();
+			}
+
+			setInterval(updateDateTime, 1000); // Update every second
+		</script>
 
 		<!-- Sidebar -->
 		<div id="sidebar">
@@ -96,21 +171,114 @@
 				<script>
 					function updateSidebar(
 						busPlate,
+						schedule,
 						status,
 						etaMinutes,
 						origin,
-						destination
+						destination,
+						color
 					) {
-						if (etaMinutes !== "No ETA available") {
+						if (etaMinutes == "No ETA available") {
+							etaTime = "No ETA available";
+
+							// Create a new Date object
+							var currentDate = new Date();
+
+							// Extract the current time components
+							var hours = currentDate.getHours();
+							var minutes = currentDate.getMinutes();
+
+							// Convert current time to minutes
+							var currentTotalMinutes = hours * 60 + minutes;
+
+							// Check if the current time is later than the schedule time
+							if (currentTotalMinutes > calScheduleTotalMinutes(schedule)) {
+								status = "Delayed";
+								etaTime = "No ETA available";
+							}
+						} else {
 							if (etaMinutes >= 60) {
-								etaMinutes = "No ETA available";
+								etaTime = "No ETA available";
 							} else {
-								etaMinutes = etaMinutes + " minutes";
+								// Create a new Date object
+								var currentDate = new Date();
+
+								// Extract the current time components
+								var hours = currentDate.getHours();
+								var minutes = currentDate.getMinutes();
+
+								var totalMinutes = minutes + etaMinutes;
+
+								// Convert current time to minutes
+								var etaTimeTotalMinutes = hours * 60 + totalMinutes;
+
+								// Check if the bus is delayed
+								if (
+									etaTimeTotalMinutes > calScheduleTotalMinutes(schedule) &&
+									etaMinutes > 0
+								) {
+									status = "Delayed";
+									// Increase etaTime by 5 minutes
+									var adjustedEtaMinutes = totalMinutes + 5;
+									var adjustedHours =
+										hours + Math.floor(adjustedEtaMinutes / 60);
+									var adjustedMinutes = adjustedEtaMinutes % 60;
+									// Determine AM or PM
+									var etaAmPm = adjustedHours >= 12 ? "PM" : "AM";
+
+									// Convert to 12-hour format
+									adjustedHours = adjustedHours % 12;
+									adjustedHours = adjustedHours ? adjustedHours : 12; // If hours is 0, set it to 12
+
+									// Format the time to ensure leading zeros
+									adjustedHours =
+										(adjustedHours < 10 ? "0" : "") + adjustedHours;
+									adjustedMinutes =
+										(adjustedMinutes < 10 ? "0" : "") + adjustedMinutes;
+
+									// Create a string representation of the ETA time
+									var etaTime =
+										adjustedHours + ":" + adjustedMinutes + " " + etaAmPm;
+								} else {
+									// Calculate the adjusted hours and minutes
+									var adjustedHours = hours + Math.floor(totalMinutes / 60);
+									var adjustedMinutes = totalMinutes % 60;
+
+									// Determine AM or PM
+									var etaAmPm = adjustedHours >= 12 ? "PM" : "AM";
+
+									// Convert to 12-hour format
+									adjustedHours = adjustedHours % 12;
+									adjustedHours = adjustedHours ? adjustedHours : 12; // If hours is 0, set it to 12
+
+									// Format the time to ensure leading zeros
+									adjustedHours =
+										(adjustedHours < 10 ? "0" : "") + adjustedHours;
+									adjustedMinutes =
+										(adjustedMinutes < 10 ? "0" : "") + adjustedMinutes;
+
+									// Create a string representation of the ETA time
+									var etaTime =
+										adjustedHours + ":" + adjustedMinutes + " " + etaAmPm;
+								}
 							}
 						}
+
 						const sidebarContent = document.getElementById("sidebar-content");
 						const busInfoElements =
 							document.querySelectorAll("[id^='bus-info-']");
+
+						// Get a reference to the div element
+						const divToRemove = document.getElementById("bus-info-Arrived");
+
+						// Function to remove the div
+						const removeDiv = () => {
+							divToRemove.parentNode.removeChild(divToRemove);
+						};
+
+						// Set a timeout to remove the div after 2 minutes (120,000 milliseconds)
+						setTimeout(removeDiv, 60000);
+
 						if (busInfoElements.length > 0) {
 							// Update the existing sidebar content
 
@@ -134,18 +302,22 @@
 								const destinationElement =
 									existingBusInfo.querySelector("#destination");
 
-								statusElement.textContent = `Status: ${status}`;
-								etaElement.textContent = `ETA: ${etaMinutes}`;
-								destinationElement.textContent = `Destination: ${destination}`;
-								existingBusInfo.id = `bus-info-${status}`;
+								statusElement.innerHTML = "<b>Status: </b>" + status;
+								etaElement.innerHTML = "<b>ETA: </b>" + etaTime;
+								destinationElement.innerHTML =
+									"<b>Destination: </b>" + destination;
+								existingBusInfo.id = "bus-info-" + status;
 							} else {
 								// Create a new bus info element
 								const newBusInfo = createBusInfoElement(
 									busPlate,
+									schedule,
 									status,
-									etaMinutes,
+									etaTime,
 									destination
 								);
+								// Set broader color for the new bus info element
+								newBusInfo.style.borderColor = color;
 								sidebarContent.appendChild(newBusInfo);
 							}
 						} else {
@@ -153,50 +325,57 @@
 
 							const newBusInfo = createBusInfoElement(
 								busPlate,
+								schedule,
 								status,
-								etaMinutes,
+								etaTime,
 								destination
 							);
+							newBusInfo.style.borderColor = color;
 							sidebarContent.appendChild(newBusInfo);
 						}
 					}
 
 					function createBusInfoElement(
 						busPlate,
+						schedule,
 						status,
-						etaMinutes,
+						etaTime,
 						destination
 					) {
 						const newBusInfo = document.createElement("div");
 						newBusInfo.id = `bus-info-${status}`;
 						newBusInfo.innerHTML = `
-    <span id="busPlate"><b>Bus Plate: </b>${busPlate}</span><br>
-    <span id="status"><b>Status: </b>${status}</span><br>
-    <span id="eta"><b>ETA: </b>${etaMinutes}</span><br>
-    <span id="destination"><b>Destination: </b>${destination}</span>
-  `;
+										   <span id="busPlate"><b>Bus Plate: </b>${busPlate}</span><br>
+										<span schedule="schedule"><b>Schedule: </b>${schedule}</span><br>
+										   <span id="status"><b>Status: </b>${status}</span><br>
+										   <span id="eta"><b>ETA: </b>${etaTime}</span><br>
+										   <span id="destination"><b>Destination: </b>${destination}</span>
+										 `; //schedule = scheduled time
 
 						return newBusInfo;
+					}
+					function calScheduleTotalMinutes(schedule) {
+						// Extract the schedule time components
+						var scheduleHours = parseInt(schedule.split(":")[0]);
+						var scheduleMinutes = parseInt(schedule.split(":")[1]);
+
+						// Determine AM or PM for the schedule time
+						var scheduleAmPm = schedule.includes("PM") ? "PM" : "AM";
+
+						// Convert schedule time to 24-hour format
+						if (scheduleAmPm === "PM" && scheduleHours !== 12) {
+							scheduleHours += 12;
+						} else if (scheduleAmPm === "AM" && scheduleHours === 12) {
+							scheduleHours = 0;
+						}
+
+						// Calculate the schedule time in minutes
+						return (scheduleTotalMinutes =
+							scheduleHours * 60 + scheduleMinutes);
 					}
 				</script>
 			</div>
 		</div>
-
-		<div id="toggle-button" onclick="toggleSidebar()">
-			<span></span>
-			<span></span>
-			<span></span>
-		</div>
-
-		<script>
-			function toggleSidebar() {
-				var sidebar = document.getElementById("sidebar");
-				var toggleButton = document.getElementById("toggle-button");
-
-				sidebar.classList.toggle("expanded");
-				toggleButton.classList.toggle("expanded");
-			}
-		</script>
 
 		<!-- Map Section -->
 		<!-- load map -->
@@ -260,13 +439,13 @@
 								iconUrl: unit.getIconUrl(32),
 								iconAnchor: [16, 16],
 							});
-							marker = markers[4];
+							marker = markers[5];
 							if (!marker) {
 								marker = L.marker(
 									{ lat: position.y, lng: position.x },
 									{ icon: icon }
 								).addTo(map);
-								markers[4] = marker;
+								markers[5] = marker;
 							} else {
 								marker.setLatLng({ lat: position.y, lng: position.x });
 								l;
@@ -275,34 +454,39 @@
 							// Update the sidebar content
 							updateSidebar(
 								units[0].getName(),
+								schedule,
 								status,
 								etaMinutes,
 								origin,
-								destination
+								destination,
+								(color = "red")
 							);
 						}
 
 						//Demo purpose
-						for (let i = 0; i < buses.length; i++) {
+						for (let i = 0; i < 4; i++) {
 							var bus = buses[i];
 							demoRun(bus, i, icon);
 						}
 						setInterval(function () {
-							loopRun(icon);
+							for (let i = 0; i < 4; i++) {
+								var bus = buses[i];
+								demoRun(bus, i, icon);
+							}
 						}, 1000);
+
+						// To show a new bus added
+						setTimeout(function () {
+							var bus = buses[4];
+							demoRun(bus, 4, icon);
+							setInterval(function () {
+								demoRun(bus, 4, icon);
+							}, 1500);
+						}, 10000);
 
 						unitEventID = unit.addListener("messageRegistered", showData); // register event when we will receive message
 					}
 				);
-			}
-
-			// Demo purpose
-			function loopRun(icon) {
-				count++;
-				for (let i = 0; i < buses.length; i++) {
-					var bus = buses[i];
-					demoRun(bus, i, icon);
-				}
 			}
 
 			// Demo Purpose
@@ -318,9 +502,9 @@
 							convertToLatLng = L.latLng(latitude, longitude);
 							coordinates.push(convertToLatLng);
 						});
-						currentCoordinates = coordinates[count];
-						var totalCoordinates = coordinates.slice(0, count + 1);
-
+						currentCoordinates = coordinates[bus.count];
+						var totalCoordinates = coordinates.slice(0, bus.count + 1);
+						bus.count++;
 						calculatedETA = calculateETA(
 							totalCoordinates,
 							currentCoordinates,
@@ -330,8 +514,10 @@
 						);
 
 						const polyline = L.polyline(totalCoordinates, {
-							color: getLineColor(index), // Assign a unique color for each bus
+							color: bus.color, // Assign a unique color for each bus
 						}).addTo(map);
+
+						// Set colour to the sidebar content
 
 						if (map) {
 							var marker = markers[index]; // Retrieve the marker based on the index
@@ -352,18 +538,14 @@
 
 						updateSidebar(
 							bus.busPlate,
+							bus.schedule,
 							calculatedETA.status,
 							calculatedETA.etaMinutes,
 							bus.origin,
-							bus.destination
+							bus.destination,
+							bus.color
 						);
 					});
-			}
-
-			// Function to get a unique color based on the bus index
-			function getLineColor(index) {
-				const colors = ["green", "blue", "yellow", "orange", "purple"];
-				return colors[index % colors.length];
 			}
 
 			function showData(event) {
@@ -389,13 +571,15 @@
 
 				if (map) {
 					// check if map created
-					var marker = markers[4];
+					var marker = markers[5];
+
 					marker.setLatLng({ lat: data.pos.y, lng: data.pos.x });
 					if (!polyline) {
 						polyline = L.polyline(totalTravelPositionOri, {
 							color: "red",
 						}).addTo(map);
-						markers[4] = marker;
+						// Set colour to the sidebar content
+						markers[5] = marker;
 					} else {
 						polyline.setLatLngs(totalTravelPositionOri);
 					}
@@ -404,13 +588,14 @@
 				// Update the sidebar content
 				updateSidebar(
 					units[0].getName(),
+					schedule,
 					calculatedETA.status,
 					calculatedETA.etaMinutes,
 					origin,
-					destination
+					destination,
+					(color = "red")
 				);
 				/*// Demo purpose
-				count++;
 				for (let i = 0; i < buses.length; i++) {
 					var bus = buses[i];
 					demoRun(bus, i);
@@ -461,7 +646,6 @@
 				) {
 					recordingDistance = true;
 					travelledDistance = 0;
-					status = "Departured";
 				}
 
 				if (recordingDistance) {
@@ -477,6 +661,7 @@
 							).s12 / 1000; // Convert distance to kilometers
 					}
 					// Calculate the ETA based on the distance travelled by the bus
+					// Remaining distance between two known locations /speed
 					if (speed > 0) {
 						var eta = (totalDistance - travelledDistance) / speed; // ETA in hours
 						etaMinutes = Math.round(eta * 60); // Convert ETA to minutes
@@ -697,9 +882,9 @@
 								return;
 							} // exit if error code
 							else {
-								var last60 =
-									data.count - 60 >= 0 ? data.count - 60 : data.count;
-								showMessages(last60, data.count);
+								var last80 =
+									data.count - 80 >= 0 ? data.count - 80 : data.count;
+								showMessages(last80, data.count);
 							} // print success message
 						}
 					);
