@@ -11,7 +11,7 @@
             "day": "mon-fri",
             "id": 1219,
             "schedule_set_id": 111,
-            "time": "2023-06-23T07:45:00+08:00",
+            "time": "2023-06-26T07:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -42,7 +42,7 @@
             "day": "mon-fri",
             "id": 1220,
             "schedule_set_id": 111,
-            "time": "2023-06-23T07:50:00+08:00",
+            "time": "2023-06-26T07:50:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -73,7 +73,7 @@
             "day": "mon-fri",
             "id": 1221,
             "schedule_set_id": 111,
-            "time": "2023-06-23T07:55:00+08:00",
+            "time": "2023-06-26T07:55:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -104,7 +104,7 @@
             "day": "mon-fri",
             "id": 1222,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:00:00+08:00",
+            "time": "2023-06-26T08:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -135,7 +135,7 @@
             "day": "mon-fri",
             "id": 1363,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:00:00+08:00",
+            "time": "2023-06-26T08:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -166,7 +166,7 @@
             "day": "mon-fri",
             "id": 1223,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:05:00+08:00",
+            "time": "2023-06-26T08:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -197,7 +197,7 @@
             "day": "mon-fri",
             "id": 1224,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:15:00+08:00",
+            "time": "2023-06-26T08:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -228,7 +228,7 @@
             "day": "mon-fri",
             "id": 1225,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:20:00+08:00",
+            "time": "2023-06-26T08:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -259,7 +259,7 @@
             "day": "mon-fri",
             "id": 1226,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:25:00+08:00",
+            "time": "2023-06-26T08:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -290,7 +290,7 @@
             "day": "mon-fri",
             "id": 1227,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:30:00+08:00",
+            "time": "2023-06-26T08:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -321,7 +321,7 @@
             "day": "mon-fri",
             "id": 1228,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:35:00+08:00",
+            "time": "2023-06-26T08:35:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -352,7 +352,7 @@
             "day": "mon-fri",
             "id": 1229,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:45:00+08:00",
+            "time": "2023-06-26T08:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -383,7 +383,7 @@
             "day": "mon-fri",
             "id": 1230,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:00:00+08:00",
+            "time": "2023-06-26T09:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -414,7 +414,7 @@
             "day": "mon-fri",
             "id": 1364,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:00:00+08:00",
+            "time": "2023-06-26T09:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -445,7 +445,7 @@
             "day": "mon-fri",
             "id": 1231,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:10:00+08:00",
+            "time": "2023-06-26T09:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -476,7 +476,7 @@
             "day": "mon-fri",
             "id": 1232,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:20:00+08:00",
+            "time": "2023-06-26T09:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -507,7 +507,7 @@
             "day": "mon-fri",
             "id": 1233,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:30:00+08:00",
+            "time": "2023-06-26T09:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -538,7 +538,7 @@
             "day": "mon-fri",
             "id": 1234,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:50:00+08:00",
+            "time": "2023-06-26T09:50:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -569,7 +569,7 @@
             "day": "mon-fri",
             "id": 1235,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:00:00+08:00",
+            "time": "2023-06-26T10:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -600,7 +600,7 @@
             "day": "mon-fri",
             "id": 1365,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:00:00+08:00",
+            "time": "2023-06-26T10:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -631,7 +631,7 @@
             "day": "mon-fri",
             "id": 1236,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:05:00+08:00",
+            "time": "2023-06-26T10:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -662,7 +662,7 @@
             "day": "mon-fri",
             "id": 1237,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:10:00+08:00",
+            "time": "2023-06-26T10:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -693,7 +693,7 @@
             "day": "mon-fri",
             "id": 1238,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:15:00+08:00",
+            "time": "2023-06-26T10:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -724,7 +724,7 @@
             "day": "mon-fri",
             "id": 1239,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:30:00+08:00",
+            "time": "2023-06-26T10:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -755,7 +755,7 @@
             "day": "mon-fri",
             "id": 1240,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:35:00+08:00",
+            "time": "2023-06-26T10:35:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -786,7 +786,7 @@
             "day": "mon-fri",
             "id": 1241,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:45:00+08:00",
+            "time": "2023-06-26T10:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -817,7 +817,7 @@
             "day": "mon-fri",
             "id": 1242,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:00:00+08:00",
+            "time": "2023-06-26T11:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -848,7 +848,7 @@
             "day": "mon-fri",
             "id": 1366,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:00:00+08:00",
+            "time": "2023-06-26T11:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -879,7 +879,7 @@
             "day": "mon-fri",
             "id": 1243,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:05:00+08:00",
+            "time": "2023-06-26T11:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -910,7 +910,7 @@
             "day": "mon-fri",
             "id": 1244,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:10:00+08:00",
+            "time": "2023-06-26T11:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -941,7 +941,7 @@
             "day": "mon-fri",
             "id": 1245,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:25:00+08:00",
+            "time": "2023-06-26T11:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -972,7 +972,7 @@
             "day": "mon-fri",
             "id": 1320,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:25:00+08:00",
+            "time": "2023-06-26T11:25:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1003,7 +1003,7 @@
             "day": "mon-fri",
             "id": 1246,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:40:00+08:00",
+            "time": "2023-06-26T11:40:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1034,7 +1034,7 @@
             "day": "mon-fri",
             "id": 1266,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:50:00+08:00",
+            "time": "2023-06-26T11:50:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1065,7 +1065,7 @@
             "day": "mon-fri",
             "id": 1367,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:00:00+08:00",
+            "time": "2023-06-26T12:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -1096,7 +1096,7 @@
             "day": "mon-fri",
             "id": 1247,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:10:00+08:00",
+            "time": "2023-06-26T12:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1127,7 +1127,7 @@
             "day": "mon-fri",
             "id": 1267,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:10:00+08:00",
+            "time": "2023-06-26T12:10:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1158,7 +1158,7 @@
             "day": "mon-fri",
             "id": 1248,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:30:00+08:00",
+            "time": "2023-06-26T12:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1189,7 +1189,7 @@
             "day": "mon-fri",
             "id": 1249,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:45:00+08:00",
+            "time": "2023-06-26T12:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1220,7 +1220,7 @@
             "day": "friday only",
             "id": 1355,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:50:00+08:00",
+            "time": "2023-06-26T12:50:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1251,7 +1251,7 @@
             "day": "mon-fri",
             "id": 1250,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:00:00+08:00",
+            "time": "2023-06-26T13:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1282,7 +1282,7 @@
             "day": "mon-fri",
             "id": 1268,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:00:00+08:00",
+            "time": "2023-06-26T13:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1313,7 +1313,7 @@
             "day": "mon-fri",
             "id": 1321,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:00:00+08:00",
+            "time": "2023-06-26T13:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1344,7 +1344,7 @@
             "day": "mon-fri",
             "id": 1251,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:15:00+08:00",
+            "time": "2023-06-26T13:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1375,7 +1375,7 @@
             "day": "mon-fri",
             "id": 1252,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:20:00+08:00",
+            "time": "2023-06-26T13:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1406,7 +1406,7 @@
             "day": "mon-fri",
             "id": 1253,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:30:00+08:00",
+            "time": "2023-06-26T13:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1437,7 +1437,7 @@
             "day": "mon-fri",
             "id": 1368,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:30:00+08:00",
+            "time": "2023-06-26T13:30:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -1468,7 +1468,7 @@
             "day": "mon-fri",
             "id": 1269,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:05:00+08:00",
+            "time": "2023-06-26T14:05:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1499,7 +1499,7 @@
             "day": "mon-fri",
             "id": 1254,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:10:00+08:00",
+            "time": "2023-06-26T14:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1530,7 +1530,7 @@
             "day": "friday only",
             "id": 1358,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:10:00+08:00",
+            "time": "2023-06-26T14:10:00+08:00",
             "trip_from": {
                 "address": "Masjid Sri Petaling - Markaz Tabligh, Jalan Radin Anum, Sri Petaling, Kuala Lumpur, 57000",
                 "color": "#72d52f",
@@ -1561,7 +1561,7 @@
             "day": "mon-fri",
             "id": 1255,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:25:00+08:00",
+            "time": "2023-06-26T14:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1592,7 +1592,7 @@
             "day": "mon-fri",
             "id": 1256,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:40:00+08:00",
+            "time": "2023-06-26T14:40:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1623,7 +1623,7 @@
             "day": "mon-fri",
             "id": 1270,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:45:00+08:00",
+            "time": "2023-06-26T14:45:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1654,7 +1654,7 @@
             "day": "mon-fri",
             "id": 1322,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:00:00+08:00",
+            "time": "2023-06-26T15:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1685,7 +1685,7 @@
             "day": "mon-fri",
             "id": 1257,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:05:00+08:00",
+            "time": "2023-06-26T15:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1716,7 +1716,7 @@
             "day": "mon-fri",
             "id": 1258,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:20:00+08:00",
+            "time": "2023-06-26T15:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1747,7 +1747,7 @@
             "day": "mon-fri",
             "id": 1369,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:30:00+08:00",
+            "time": "2023-06-26T15:30:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -1778,7 +1778,7 @@
             "day": "mon-fri",
             "id": 1271,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:35:00+08:00",
+            "time": "2023-06-26T15:35:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1809,7 +1809,7 @@
             "day": "mon-fri",
             "id": 1259,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:40:00+08:00",
+            "time": "2023-06-26T15:40:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1840,7 +1840,7 @@
             "day": "mon-fri",
             "id": 1272,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:50:00+08:00",
+            "time": "2023-06-26T15:50:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1871,7 +1871,7 @@
             "day": "mon-fri",
             "id": 1260,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:55:00+08:00",
+            "time": "2023-06-26T15:55:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1902,7 +1902,7 @@
             "day": "mon-fri",
             "id": 1323,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:00:00+08:00",
+            "time": "2023-06-26T16:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1933,7 +1933,7 @@
             "day": "mon-fri",
             "id": 1261,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:10:00+08:00",
+            "time": "2023-06-26T16:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -1964,7 +1964,7 @@
             "day": "mon-fri",
             "id": 1273,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:20:00+08:00",
+            "time": "2023-06-26T16:20:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -1995,7 +1995,7 @@
             "day": "mon-fri",
             "id": 1262,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:25:00+08:00",
+            "time": "2023-06-26T16:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2026,7 +2026,7 @@
             "day": "mon-fri",
             "id": 1370,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:30:00+08:00",
+            "time": "2023-06-26T16:30:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -2057,7 +2057,7 @@
             "day": "mon-fri",
             "id": 1274,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:50:00+08:00",
+            "time": "2023-06-26T16:50:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2088,7 +2088,7 @@
             "day": "mon-fri",
             "id": 1324,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:00:00+08:00",
+            "time": "2023-06-26T17:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2119,7 +2119,7 @@
             "day": "mon-fri",
             "id": 1263,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:10:00+08:00",
+            "time": "2023-06-26T17:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2150,7 +2150,7 @@
             "day": "mon-fri",
             "id": 1264,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:30:00+08:00",
+            "time": "2023-06-26T17:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2181,7 +2181,7 @@
             "day": "mon-fri",
             "id": 1275,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:30:00+08:00",
+            "time": "2023-06-26T17:30:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2212,7 +2212,7 @@
             "day": "mon-fri",
             "id": 1371,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:35:00+08:00",
+            "time": "2023-06-26T17:35:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -2243,7 +2243,7 @@
             "day": "mon-fri",
             "id": 1276,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:05:00+08:00",
+            "time": "2023-06-26T18:05:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2274,7 +2274,7 @@
             "day": "mon-fri",
             "id": 1325,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:05:00+08:00",
+            "time": "2023-06-26T18:05:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2305,7 +2305,7 @@
             "day": "mon-fri",
             "id": 1265,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:20:00+08:00",
+            "time": "2023-06-26T18:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2336,7 +2336,7 @@
             "day": "mon-fri",
             "id": 1277,
             "schedule_set_id": 111,
-            "time": "2023-06-23T19:05:00+08:00",
+            "time": "2023-06-26T19:05:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2367,7 +2367,7 @@
             "day": "mon-fri",
             "id": 1326,
             "schedule_set_id": 111,
-            "time": "2023-06-23T19:05:00+08:00",
+            "time": "2023-06-26T19:05:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2398,7 +2398,7 @@
             "day": "mon-fri",
             "id": 1531,
             "schedule_set_id": 111,
-            "time": "2023-06-23T07:45:00+08:00",
+            "time": "2023-06-26T07:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2429,7 +2429,7 @@
             "day": "mon-fri",
             "id": 1532,
             "schedule_set_id": 111,
-            "time": "2023-06-23T07:50:00+08:00",
+            "time": "2023-06-26T07:50:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2460,7 +2460,7 @@
             "day": "mon-fri",
             "id": 1533,
             "schedule_set_id": 111,
-            "time": "2023-06-23T07:55:00+08:00",
+            "time": "2023-06-26T07:55:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2491,7 +2491,7 @@
             "day": "mon-fri",
             "id": 1534,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:00:00+08:00",
+            "time": "2023-06-26T08:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2522,7 +2522,7 @@
             "day": "mon-fri",
             "id": 1629,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:00:00+08:00",
+            "time": "2023-06-26T08:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -2553,7 +2553,7 @@
             "day": "mon-fri",
             "id": 1535,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:05:00+08:00",
+            "time": "2023-06-26T08:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2584,7 +2584,7 @@
             "day": "mon-fri",
             "id": 1620,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:10:00+08:00",
+            "time": "2023-06-26T08:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -2615,7 +2615,7 @@
             "day": "mon-fri",
             "id": 1536,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:15:00+08:00",
+            "time": "2023-06-26T08:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2646,7 +2646,7 @@
             "day": "mon-fri",
             "id": 1638,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:15:00+08:00",
+            "time": "2023-06-26T08:15:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -2677,7 +2677,7 @@
             "day": "mon-fri",
             "id": 1537,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:20:00+08:00",
+            "time": "2023-06-26T08:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2708,7 +2708,7 @@
             "day": "mon-fri",
             "id": 1538,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:25:00+08:00",
+            "time": "2023-06-26T08:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2739,7 +2739,7 @@
             "day": "mon-fri",
             "id": 1539,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:30:00+08:00",
+            "time": "2023-06-26T08:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2770,7 +2770,7 @@
             "day": "mon-fri",
             "id": 1540,
             "schedule_set_id": 111,
-            "time": "2023-06-23T08:45:00+08:00",
+            "time": "2023-06-26T08:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2801,7 +2801,7 @@
             "day": "mon-fri",
             "id": 1541,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:00:00+08:00",
+            "time": "2023-06-26T09:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2832,7 +2832,7 @@
             "day": "mon-fri",
             "id": 1630,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:00:00+08:00",
+            "time": "2023-06-26T09:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -2863,7 +2863,7 @@
             "day": "mon-fri",
             "id": 1542,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:10:00+08:00",
+            "time": "2023-06-26T09:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2894,7 +2894,7 @@
             "day": "mon-fri",
             "id": 1621,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:10:00+08:00",
+            "time": "2023-06-26T09:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -2925,7 +2925,7 @@
             "day": "mon-fri",
             "id": 1543,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:15:00+08:00",
+            "time": "2023-06-26T09:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2956,7 +2956,7 @@
             "day": "mon-fri",
             "id": 1544,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:20:00+08:00",
+            "time": "2023-06-26T09:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -2987,7 +2987,7 @@
             "day": "mon-fri",
             "id": 1545,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:30:00+08:00",
+            "time": "2023-06-26T09:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3018,7 +3018,7 @@
             "day": "mon-fri",
             "id": 1546,
             "schedule_set_id": 111,
-            "time": "2023-06-23T09:50:00+08:00",
+            "time": "2023-06-26T09:50:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3049,7 +3049,7 @@
             "day": "mon-fri",
             "id": 1547,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:00:00+08:00",
+            "time": "2023-06-26T10:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3080,7 +3080,7 @@
             "day": "mon-fri",
             "id": 1631,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:00:00+08:00",
+            "time": "2023-06-26T10:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -3111,7 +3111,7 @@
             "day": "mon-fri",
             "id": 1548,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:05:00+08:00",
+            "time": "2023-06-26T10:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3142,7 +3142,7 @@
             "day": "mon-fri",
             "id": 1549,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:10:00+08:00",
+            "time": "2023-06-26T10:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3173,7 +3173,7 @@
             "day": "mon-fri",
             "id": 1622,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:10:00+08:00",
+            "time": "2023-06-26T10:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3204,7 +3204,7 @@
             "day": "mon-fri",
             "id": 1550,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:15:00+08:00",
+            "time": "2023-06-26T10:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3235,7 +3235,7 @@
             "day": "mon-fri",
             "id": 1551,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:30:00+08:00",
+            "time": "2023-06-26T10:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3266,7 +3266,7 @@
             "day": "mon-fri",
             "id": 1552,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:35:00+08:00",
+            "time": "2023-06-26T10:35:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3297,7 +3297,7 @@
             "day": "mon-fri",
             "id": 1578,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:35:00+08:00",
+            "time": "2023-06-26T10:35:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3328,7 +3328,7 @@
             "day": "mon-fri",
             "id": 1553,
             "schedule_set_id": 111,
-            "time": "2023-06-23T10:45:00+08:00",
+            "time": "2023-06-26T10:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3359,7 +3359,7 @@
             "day": "mon-fri",
             "id": 1554,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:00:00+08:00",
+            "time": "2023-06-26T11:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3390,7 +3390,7 @@
             "day": "mon-fri",
             "id": 1632,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:00:00+08:00",
+            "time": "2023-06-26T11:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -3421,7 +3421,7 @@
             "day": "mon-fri",
             "id": 1555,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:05:00+08:00",
+            "time": "2023-06-26T11:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3452,7 +3452,7 @@
             "day": "mon-fri",
             "id": 1556,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:10:00+08:00",
+            "time": "2023-06-26T11:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3483,7 +3483,7 @@
             "day": "mon-fri",
             "id": 1623,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:10:00+08:00",
+            "time": "2023-06-26T11:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3514,7 +3514,7 @@
             "day": "mon-fri",
             "id": 1557,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:25:00+08:00",
+            "time": "2023-06-26T11:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3545,7 +3545,7 @@
             "day": "mon-fri",
             "id": 1639,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:25:00+08:00",
+            "time": "2023-06-26T11:25:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -3572,11 +3572,11 @@
             }
         },
         {
-            "bus_assigned": "",
+            "bus_assigned": "ABC 123",
             "day": "mon-fri",
             "id": 1579,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:30:00+08:00",
+            "time": "2023-06-26T11:30:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3607,7 +3607,7 @@
             "day": "mon-fri",
             "id": 1611,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:35:00+08:00",
+            "time": "2023-06-26T11:35:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3638,7 +3638,7 @@
             "day": "mon-fri",
             "id": 1558,
             "schedule_set_id": 111,
-            "time": "2023-06-23T11:40:00+08:00",
+            "time": "2023-06-26T11:40:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3665,11 +3665,11 @@
             }
         },
         {
-            "bus_assigned": "",
+            "bus_assigned": "DEF 456",
             "day": "mon-fri",
             "id": 1580,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:00:00+08:00",
+            "time": "2023-06-26T12:00:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3700,7 +3700,7 @@
             "day": "mon-fri",
             "id": 1633,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:00:00+08:00",
+            "time": "2023-06-26T12:00:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -3731,7 +3731,7 @@
             "day": "mon-fri",
             "id": 1559,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:10:00+08:00",
+            "time": "2023-06-26T12:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3762,7 +3762,7 @@
             "day": "mon-fri",
             "id": 1624,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:10:00+08:00",
+            "time": "2023-06-26T12:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3793,7 +3793,7 @@
             "day": "mon-fri",
             "id": 1640,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:10:00+08:00",
+            "time": "2023-06-26T12:10:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -3820,11 +3820,11 @@
             }
         },
         {
-            "bus_assigned": "",
+            "bus_assigned": "EFG 789",
             "day": "mon-fri",
             "id": 1581,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:20:00+08:00",
+            "time": "2023-06-26T12:20:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3855,7 +3855,7 @@
             "day": "mon-fri",
             "id": 1560,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:30:00+08:00",
+            "time": "2023-06-26T12:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3886,7 +3886,7 @@
             "day": "mon-fri",
             "id": 1582,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:35:00+08:00",
+            "time": "2023-06-26T12:35:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3917,7 +3917,7 @@
             "day": "mon-fri",
             "id": 1561,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:45:00+08:00",
+            "time": "2023-06-26T12:45:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -3948,7 +3948,7 @@
             "day": "mon-fri",
             "id": 1583,
             "schedule_set_id": 111,
-            "time": "2023-06-23T12:50:00+08:00",
+            "time": "2023-06-26T12:50:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -3979,7 +3979,7 @@
             "day": "mon-fri",
             "id": 1562,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:00:00+08:00",
+            "time": "2023-06-26T13:00:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4010,7 +4010,7 @@
             "day": "mon-fri",
             "id": 1641,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:00:00+08:00",
+            "time": "2023-06-26T13:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -4041,7 +4041,7 @@
             "day": "friday only",
             "id": 1648,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:00:00+08:00",
+            "time": "2023-06-26T13:00:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4072,7 +4072,7 @@
             "day": "mon-fri",
             "id": 1584,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:05:00+08:00",
+            "time": "2023-06-26T13:05:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4103,7 +4103,7 @@
             "day": "mon-fri",
             "id": 1585,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:10:00+08:00",
+            "time": "2023-06-26T13:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4134,7 +4134,7 @@
             "day": "mon-fri",
             "id": 1612,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:10:00+08:00",
+            "time": "2023-06-26T13:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4165,7 +4165,7 @@
             "day": "mon-fri",
             "id": 1563,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:15:00+08:00",
+            "time": "2023-06-26T13:15:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4196,7 +4196,7 @@
             "day": "mon-fri",
             "id": 1586,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:15:00+08:00",
+            "time": "2023-06-26T13:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4227,7 +4227,7 @@
             "day": "mon-fri",
             "id": 1564,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:20:00+08:00",
+            "time": "2023-06-26T13:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4258,7 +4258,7 @@
             "day": "mon-fri",
             "id": 1587,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:20:00+08:00",
+            "time": "2023-06-26T13:20:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4289,7 +4289,7 @@
             "day": "mon-fri",
             "id": 1565,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:30:00+08:00",
+            "time": "2023-06-26T13:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4320,7 +4320,7 @@
             "day": "mon-fri",
             "id": 1634,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:30:00+08:00",
+            "time": "2023-06-26T13:30:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -4351,7 +4351,7 @@
             "day": "mon-fri",
             "id": 1625,
             "schedule_set_id": 111,
-            "time": "2023-06-23T13:40:00+08:00",
+            "time": "2023-06-26T13:40:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4382,7 +4382,7 @@
             "day": "mon-fri",
             "id": 1588,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:00:00+08:00",
+            "time": "2023-06-26T14:00:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4413,7 +4413,7 @@
             "day": "mon-fri",
             "id": 1566,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:10:00+08:00",
+            "time": "2023-06-26T14:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4444,7 +4444,7 @@
             "day": "friday only",
             "id": 1649,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:10:00+08:00",
+            "time": "2023-06-26T14:10:00+08:00",
             "trip_from": {
                 "address": "Masjid Sri Petaling - Markaz Tabligh, Jalan Radin Anum, Sri Petaling, Kuala Lumpur, 57000",
                 "color": "#72d52f",
@@ -4475,7 +4475,7 @@
             "day": "mon-fri",
             "id": 1589,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:15:00+08:00",
+            "time": "2023-06-26T14:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4506,7 +4506,7 @@
             "day": "mon-fri",
             "id": 1567,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:25:00+08:00",
+            "time": "2023-06-26T14:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4537,7 +4537,7 @@
             "day": "mon-fri",
             "id": 1590,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:30:00+08:00",
+            "time": "2023-06-26T14:30:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4568,7 +4568,7 @@
             "day": "mon-fri",
             "id": 1568,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:40:00+08:00",
+            "time": "2023-06-26T14:40:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4599,7 +4599,7 @@
             "day": "mon-fri",
             "id": 1642,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:45:00+08:00",
+            "time": "2023-06-26T14:45:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -4630,7 +4630,7 @@
             "day": "mon-fri",
             "id": 1591,
             "schedule_set_id": 111,
-            "time": "2023-06-23T14:55:00+08:00",
+            "time": "2023-06-26T14:55:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4661,7 +4661,7 @@
             "day": "mon-fri",
             "id": 1569,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:05:00+08:00",
+            "time": "2023-06-26T15:05:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4692,7 +4692,7 @@
             "day": "mon-fri",
             "id": 1592,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:10:00+08:00",
+            "time": "2023-06-26T15:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4723,7 +4723,7 @@
             "day": "mon-fri",
             "id": 1613,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:10:00+08:00",
+            "time": "2023-06-26T15:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4754,7 +4754,7 @@
             "day": "mon-fri",
             "id": 1570,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:20:00+08:00",
+            "time": "2023-06-26T15:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4785,7 +4785,7 @@
             "day": "mon-fri",
             "id": 1593,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:20:00+08:00",
+            "time": "2023-06-26T15:20:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4816,7 +4816,7 @@
             "day": "mon-fri",
             "id": 1594,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:30:00+08:00",
+            "time": "2023-06-26T15:30:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4847,7 +4847,7 @@
             "day": "mon-fri",
             "id": 1635,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:30:00+08:00",
+            "time": "2023-06-26T15:30:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -4878,7 +4878,7 @@
             "day": "mon-fri",
             "id": 1571,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:40:00+08:00",
+            "time": "2023-06-26T15:40:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -4909,7 +4909,7 @@
             "day": "mon-fri",
             "id": 1626,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:40:00+08:00",
+            "time": "2023-06-26T15:40:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4940,7 +4940,7 @@
             "day": "mon-fri",
             "id": 1595,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:45:00+08:00",
+            "time": "2023-06-26T15:45:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -4971,7 +4971,7 @@
             "day": "mon-fri",
             "id": 1643,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:50:00+08:00",
+            "time": "2023-06-26T15:50:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -5002,7 +5002,7 @@
             "day": "mon-fri",
             "id": 1572,
             "schedule_set_id": 111,
-            "time": "2023-06-23T15:55:00+08:00",
+            "time": "2023-06-26T15:55:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -5033,7 +5033,7 @@
             "day": "mon-fri",
             "id": 1596,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:00:00+08:00",
+            "time": "2023-06-26T16:00:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5064,7 +5064,7 @@
             "day": "mon-fri",
             "id": 1644,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:00:00+08:00",
+            "time": "2023-06-26T16:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -5095,7 +5095,7 @@
             "day": "mon-fri",
             "id": 1573,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:10:00+08:00",
+            "time": "2023-06-26T16:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -5126,7 +5126,7 @@
             "day": "mon-fri",
             "id": 1614,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:10:00+08:00",
+            "time": "2023-06-26T16:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5157,7 +5157,7 @@
             "day": "mon-fri",
             "id": 1597,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:15:00+08:00",
+            "time": "2023-06-26T16:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5188,7 +5188,7 @@
             "day": "mon-fri",
             "id": 1574,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:25:00+08:00",
+            "time": "2023-06-26T16:25:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -5219,7 +5219,7 @@
             "day": "mon-fri",
             "id": 1598,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:30:00+08:00",
+            "time": "2023-06-26T16:30:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5250,7 +5250,7 @@
             "day": "mon-fri",
             "id": 1636,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:30:00+08:00",
+            "time": "2023-06-26T16:30:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -5281,7 +5281,7 @@
             "day": "mon-fri",
             "id": 1627,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:40:00+08:00",
+            "time": "2023-06-26T16:40:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5312,7 +5312,7 @@
             "day": "mon-fri",
             "id": 1599,
             "schedule_set_id": 111,
-            "time": "2023-06-23T16:45:00+08:00",
+            "time": "2023-06-26T16:45:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5343,7 +5343,7 @@
             "day": "mon-fri",
             "id": 1600,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:00:00+08:00",
+            "time": "2023-06-26T17:00:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5374,7 +5374,7 @@
             "day": "mon-fri",
             "id": 1645,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:00:00+08:00",
+            "time": "2023-06-26T17:00:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -5405,7 +5405,7 @@
             "day": "mon-fri",
             "id": 1575,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:10:00+08:00",
+            "time": "2023-06-26T17:10:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -5436,7 +5436,7 @@
             "day": "mon-fri",
             "id": 1601,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:10:00+08:00",
+            "time": "2023-06-26T17:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5467,7 +5467,7 @@
             "day": "mon-fri",
             "id": 1615,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:10:00+08:00",
+            "time": "2023-06-26T17:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5498,7 +5498,7 @@
             "day": "mon-fri",
             "id": 1602,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:20:00+08:00",
+            "time": "2023-06-26T17:20:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5529,7 +5529,7 @@
             "day": "mon-fri",
             "id": 1576,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:30:00+08:00",
+            "time": "2023-06-26T17:30:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -5560,7 +5560,7 @@
             "day": "mon-fri",
             "id": 1603,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:30:00+08:00",
+            "time": "2023-06-26T17:30:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5591,7 +5591,7 @@
             "day": "mon-fri",
             "id": 1628,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:30:00+08:00",
+            "time": "2023-06-26T17:30:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5622,7 +5622,7 @@
             "day": "mon-fri",
             "id": 1646,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:30:00+08:00",
+            "time": "2023-06-26T17:30:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -5653,7 +5653,7 @@
             "day": "mon-fri",
             "id": 1637,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:35:00+08:00",
+            "time": "2023-06-26T17:35:00+08:00",
             "trip_from": {
                 "address": "Fortune Park Apartments, Persiaran Serdang Perdana, Taman Serdang Perdana, Seri Kembangan, Selangor, 43300",
                 "color": "#964b00",
@@ -5684,7 +5684,7 @@
             "day": "mon-fri",
             "id": 1604,
             "schedule_set_id": 111,
-            "time": "2023-06-23T17:40:00+08:00",
+            "time": "2023-06-26T17:40:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5715,7 +5715,7 @@
             "day": "mon-fri",
             "id": 1605,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:00:00+08:00",
+            "time": "2023-06-26T18:00:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5746,7 +5746,7 @@
             "day": "mon-fri",
             "id": 1647,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:05:00+08:00",
+            "time": "2023-06-26T18:05:00+08:00",
             "trip_from": {
                 "address": "Technology Park Malaysia, 43300 Kuala Lumpur, Federal Territory of Kuala Lumpur",
                 "color": "#3737A5",
@@ -5777,7 +5777,7 @@
             "day": "mon-fri",
             "id": 1606,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:10:00+08:00",
+            "time": "2023-06-26T18:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5808,7 +5808,7 @@
             "day": "mon-fri",
             "id": 1616,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:10:00+08:00",
+            "time": "2023-06-26T18:10:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5839,7 +5839,7 @@
             "day": "mon-fri",
             "id": 1607,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:15:00+08:00",
+            "time": "2023-06-26T18:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5870,7 +5870,7 @@
             "day": "mon-fri",
             "id": 1617,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:15:00+08:00",
+            "time": "2023-06-26T18:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5901,7 +5901,7 @@
             "day": "mon-fri",
             "id": 1577,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:20:00+08:00",
+            "time": "2023-06-26T18:20:00+08:00",
             "trip_from": {
                 "address": "Bukit Jalil LRT Station, Bukit Jalil, 57000",
                 "color": "#000080",
@@ -5932,7 +5932,7 @@
             "day": "mon-fri",
             "id": 1608,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:40:00+08:00",
+            "time": "2023-06-26T18:40:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5963,7 +5963,7 @@
             "day": "mon-fri",
             "id": 1618,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:40:00+08:00",
+            "time": "2023-06-26T18:40:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -5994,7 +5994,7 @@
             "day": "mon-fri",
             "id": 1609,
             "schedule_set_id": 111,
-            "time": "2023-06-23T18:55:00+08:00",
+            "time": "2023-06-26T18:55:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -6025,7 +6025,7 @@
             "day": "mon-fri",
             "id": 1610,
             "schedule_set_id": 111,
-            "time": "2023-06-23T19:15:00+08:00",
+            "time": "2023-06-26T19:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",
@@ -6056,7 +6056,7 @@
             "day": "mon-fri",
             "id": 1619,
             "schedule_set_id": 111,
-            "time": "2023-06-23T19:15:00+08:00",
+            "time": "2023-06-26T19:15:00+08:00",
             "trip_from": {
                 "address": "Jalan Teknologi 5, Taman Teknologi Malaysia, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur",
                 "color": "#6138A3",

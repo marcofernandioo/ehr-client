@@ -23,17 +23,18 @@
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
 		<script>
-			function fetchAPI() {
+			function fetchAPI(busPlate, callback) {
 				fetch("https://api.apiit.edu.my/transix-v2/schedule/active")
 					.then((response) => response.json())
 					.then((data) => {
 						const trips = data.trips;
 
+						// Get the current time
+						const currentTime = new Date();
+
+						// Iterate through each trip
 						trips.forEach((trip) => {
-							const tripsBusAssigned =
-								trip.bus_assigned !== null
-									? trip.bus_assigned
-									: "No bus assigned";
+							const tripsBusAssigned = trip.bus_assigned;
 							const tripsTime = new Date(trip.time).toLocaleTimeString([], {
 								hour: "2-digit",
 								minute: "2-digit",
@@ -41,39 +42,25 @@
 							});
 							const tripFromName = trip.trip_from.name;
 							const tripToName = trip.trip_to.name;
-
-							// Do something with the extracted data for each trip
-							msg(tripsBusAssigned);
-							msg(tripsTime);
-							msg(tripFromName);
-							msg(tripToName);
-							msg("----------");
-							// Iterate the busPlate in APU API to find the bus palte that match in the unit on the map
-							// DIsplay all the incoming trip data of the of the bus based on the current time
+							// Check if the bus assigned matches the desired value
+							if (tripsBusAssigned === busPlate) {
+								// Call the callback function with the desired values
+								callback(tripsTime, tripFromName, tripToName);
+							}
 						});
 					})
 					.catch((error) => {
-						msg("Error:", error);
+						// Handle any errors
+						console.error("Error:", error);
 					});
 			}
-
-			fetchAPI();
-
-			//setInterval(fetchAPI, 60000); // Request the API every 1 minute
-
-			// Update the sidebar content every 1 minute
 
 			var map,
 				units = [],
 				markers = [], // Initialize the markers array
 				polyline,
-				origin = "LRT", // Remove these 3 variables after fetch data from API.
-				destination = "APU", // Alter the destination of the bus here
-				schedule = "6:30 PM", // Alter the schedule of the bus here
 				nearestLocation,
 				totalTravelPositionOri = [],
-				etaMinutes = "No ETA available",
-				status = "Incoming", // Status of the bus
 				mapWaypts = [],
 				geod = geodesic.Geodesic.WGS84;
 
@@ -276,8 +263,8 @@
 							divToRemove.parentNode.removeChild(divToRemove);
 						};
 
-						// Set a timeout to remove the div after 2 minutes (120,000 milliseconds)
-						setTimeout(removeDiv, 60000);
+						// Set a timeout to remove the div after 1 minutes (60,000 milliseconds)
+						setTimeout(removeDiv, 1000);
 
 						if (busInfoElements.length > 0) {
 							// Update the existing sidebar content
@@ -451,16 +438,22 @@
 								l;
 								marker.setIcon(icon);
 							}
-							// Update the sidebar content
-							updateSidebar(
+
+							fetchAPI(
 								units[0].getName(),
-								schedule,
-								status,
-								etaMinutes,
-								origin,
-								destination,
-								(color = "red")
+								(tripsTime, tripFromName, tripToName) => {
+									updateSidebar(
+										units[0].getName(),
+										tripsTime,
+										"Incoming",
+										"No ETA available",
+										tripFromName,
+										tripToName,
+										(color = "red")
+									);
+								}
 							);
+							// Update the sidebar content
 						}
 
 						//Demo purpose
@@ -561,13 +554,26 @@
 				msg(appended); // writing to log message about this event
 
 				var currentPosition = L.latLng(data.pos.y, data.pos.x); // Current position of the bus
-				calculatedETA = calculateETA(
-					totalTravelPositionOri,
-					currentPosition,
-					origin,
-					destination,
-					data.pos.s
-				);
+
+				fetchAPI(units[0].getName(), (tripsTime, tripFromName, tripToName) => {
+					calculatedETA = calculateETA(
+						totalTravelPositionOri,
+						currentPosition,
+						tripFromName,
+						tripToName,
+						data.pos.s
+					);
+					// Update the sidebar content
+					updateSidebar(
+						units[0].getName(),
+						tripsTime,
+						calculatedETA.status,
+						calculatedETA.etaMinutes,
+						tripFromName,
+						tripToName,
+						(color = "red")
+					);
+				});
 
 				if (map) {
 					// check if map created
@@ -585,16 +591,6 @@
 					}
 				}
 
-				// Update the sidebar content
-				updateSidebar(
-					units[0].getName(),
-					schedule,
-					calculatedETA.status,
-					calculatedETA.etaMinutes,
-					origin,
-					destination,
-					(color = "red")
-				);
 				/*// Demo purpose
 				for (let i = 0; i < buses.length; i++) {
 					var bus = buses[i];
@@ -609,6 +605,7 @@
 				destination,
 				speed
 			) {
+				var etaMinutes = "No ETA available";
 				for (const feature of geojson.features) {
 					if (feature.properties.title == origin) {
 						var originPosition = L.latLng(
@@ -670,7 +667,7 @@
 						etaMinutes = Math.round(eta * 60); // Convert ETA to minutes
 					}
 
-					return { status, etaMinutes };
+					return { status: "Incoming", etaMinutes };
 				}
 
 				if (
@@ -920,6 +917,13 @@
 								latLngs.push(latLng);
 							}
 						}
+
+						fetchAPI(
+							units[0].getName(),
+							(tripsTime, tripFromName, tripToName) => {
+								var origin = tripToName;
+							}
+						);
 						if (latLngs.length > 0) {
 							for (const feature of geojson.features) {
 								if (feature.properties.title == origin) {
@@ -1065,7 +1069,7 @@
 				// For more info about how to generate token check
 				// http://sdk.wialon.com/playground/demo/app_auth_token
 				wialon.core.Session.getInstance().loginToken(
-					"ff9282894325f1a14f50c669d90b4d943A7B9C7938D47CA0474876A6BEF02A30E6F2819E",
+					"ff9282894325f1a14f50c669d90b4d94BEC99E6137A7BFD705F20694B4DC6F412156C4FA",
 					"", // try to login
 					function (code) {
 						// login callback
