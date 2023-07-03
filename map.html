@@ -23,36 +23,50 @@
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
 		<script>
-			function fetchAPI(busPlate, callback) {
-				fetch("https://api.apiit.edu.my/transix-v2/schedule/active")
-					.then((response) => response.json())
-					.then((data) => {
-						const trips = data.trips;
+			function fetchAPI(busPlate) {
+				return new Promise((resolve, reject) => {
+					fetch("https://api.apiit.edu.my/transix-v2/schedule/active")
+						.then((response) => response.json())
+						.then((data) => {
+							const trips = data.trips;
 
-						// Get the current time
-						const currentTime = new Date();
+							// Get the current time
+							const currentTime = new Date();
 
-						// Iterate through each trip
-						trips.forEach((trip) => {
-							const tripsBusAssigned = trip.bus_assigned;
-							const tripsTime = new Date(trip.time).toLocaleTimeString([], {
-								hour: "2-digit",
-								minute: "2-digit",
-								hour12: true,
+							// Initialize variables to store the desired values
+							let tripsTimeResult, tripFromNameResult, tripToNameResult;
+
+							// Iterate through each trip
+							trips.forEach((trip) => {
+								const tripsBusAssigned = trip.bus_assigned;
+								const tripsTime = new Date(trip.time).toLocaleTimeString([], {
+									hour: "2-digit",
+									minute: "2-digit",
+									hour12: true,
+								});
+								const tripFromName = trip.trip_from.name;
+								const tripToName = trip.trip_to.name;
+
+								// Check if the bus assigned matches the desired value
+								if (tripsBusAssigned === busPlate) {
+									// Store the desired values
+									tripsTimeResult = tripsTime;
+									tripFromNameResult = tripFromName;
+									tripToNameResult = tripToName;
+								}
 							});
-							const tripFromName = trip.trip_from.name;
-							const tripToName = trip.trip_to.name;
-							// Check if the bus assigned matches the desired value
-							if (tripsBusAssigned === busPlate) {
-								// Call the callback function with the desired values
-								callback(tripsTime, tripFromName, tripToName);
-							}
+
+							// Resolve the Promise with the desired values
+							resolve({
+								tripsTime: tripsTimeResult,
+								tripFromName: tripFromNameResult,
+								tripToName: tripToNameResult,
+							});
+						})
+						.catch((error) => {
+							reject(error); // Reject the Promise if an error occurs
 						});
-					})
-					.catch((error) => {
-						// Handle any errors
-						console.error("Error:", error);
-					});
+				});
 			}
 
 			var map,
@@ -69,7 +83,7 @@
 				{
 					busPlate: "ABC123",
 					origin: "APU",
-					destination: "LRT",
+					destination: "LRT - Bukit Jalil",
 					schedule: "4:00 AM",
 					status: "Incoming",
 					etaMinutes: "No ETA available",
@@ -80,7 +94,7 @@
 				},
 				{
 					busPlate: "DEF456",
-					origin: "LRT",
+					origin: "LRT - Bukit Jalil",
 					destination: "APU",
 					schedule: "4:00 PM",
 					status: "Incoming",
@@ -104,7 +118,7 @@
 				},
 				{
 					busPlate: "JKL012",
-					origin: "LRT",
+					origin: "LRT - Bukit Jalil",
 					destination: "APIIT",
 					schedule: "4:00 PM",
 					status: "Incoming",
@@ -117,7 +131,7 @@
 				{
 					busPlate: "XYZ789",
 					origin: "APU",
-					destination: "LRT",
+					destination: "LRT - Bukit Jalil",
 					schedule: "1:00 PM",
 					status: "Incoming",
 					etaMinutes: "No ETA available",
@@ -139,7 +153,13 @@
 			function updateDateTime() {
 				var now = new Date();
 				var dateTimeElement = document.getElementById("datetime");
-				dateTimeElement.innerHTML = now.toLocaleString();
+
+				// Format the time and date separately
+				var timeString = now.toLocaleTimeString();
+				var dateString = now.toLocaleDateString();
+
+				// Update the innerHTML of the element with swapped time and date
+				dateTimeElement.innerHTML = timeString + " " + dateString;
 			}
 
 			setInterval(updateDateTime, 1000); // Update every second
@@ -374,8 +394,8 @@
 		<script>
 			// Print message to log
 			function msg(text) {
-				$("#log").prepend(text + "<br/>");
-			}
+				//$("#log").prepend(text + "<br/>");
+			} //Uncomment to enable log
 
 			function init() {
 				var sess = wialon.core.Session.getInstance(); // get instance of current Session
@@ -387,7 +407,7 @@
 					function (code) {
 						// updateDataFlags callback
 						if (code) {
-							msg(wialon.core.Errors.getErrorText(code));
+							msg("Init error " + wialon.core.Errors.getErrorText(code));
 							return;
 						} // exit if error code
 						loadMessages(); // execute if items load succeed
@@ -413,7 +433,7 @@
 					[{ type: "id", data: unitId, flags: flags, mode: 1 }], // item specification
 					function (code) {
 						if (code) {
-							msg(wialon.core.Errors.getErrorText(code));
+							msg("Showunit error " + wialon.core.Errors.getErrorText(code));
 							return;
 						}
 
@@ -439,9 +459,9 @@
 								marker.setIcon(icon);
 							}
 
-							fetchAPI(
-								units[0].getName(),
-								(tripsTime, tripFromName, tripToName) => {
+							fetchAPI(units[0].getName())
+								.then(({ tripsTime, tripFromName, tripToName }) => {
+									// Use the desired values here
 									updateSidebar(
 										units[0].getName(),
 										tripsTime,
@@ -451,8 +471,10 @@
 										tripToName,
 										(color = "red")
 									);
-								}
-							);
+								})
+								.catch((error) => {
+									msg(error);
+								});
 							// Update the sidebar content
 						}
 
@@ -476,7 +498,6 @@
 								demoRun(bus, 4, icon);
 							}, 1500);
 						}, 10000);
-
 						unitEventID = unit.addListener("messageRegistered", showData); // register event when we will receive message
 					}
 				);
@@ -555,25 +576,31 @@
 
 				var currentPosition = L.latLng(data.pos.y, data.pos.x); // Current position of the bus
 
-				fetchAPI(units[0].getName(), (tripsTime, tripFromName, tripToName) => {
-					calculatedETA = calculateETA(
-						totalTravelPositionOri,
-						currentPosition,
-						tripFromName,
-						tripToName,
-						data.pos.s
-					);
-					// Update the sidebar content
-					updateSidebar(
-						units[0].getName(),
-						tripsTime,
-						calculatedETA.status,
-						calculatedETA.etaMinutes,
-						tripFromName,
-						tripToName,
-						(color = "red")
-					);
-				});
+				fetchAPI(units[0].getName())
+					.then(({ tripsTime, tripFromName, tripToName }) => {
+						// Use the desired values here
+						calculatedETA = calculateETA(
+							totalTravelPositionOri,
+							currentPosition,
+							tripFromName,
+							tripToName,
+							data.pos.s
+						);
+
+						// Update the sidebar content
+						updateSidebar(
+							units[0].getName(),
+							tripsTime,
+							calculatedETA.status,
+							calculatedETA.etaMinutes,
+							tripFromName,
+							tripToName,
+							(color = "red")
+						);
+					})
+					.catch((error) => {
+						msg(error);
+					});
 
 				if (map) {
 					// check if map created
@@ -581,13 +608,13 @@
 
 					marker.setLatLng({ lat: data.pos.y, lng: data.pos.x });
 					if (!polyline) {
-						polyline = L.polyline(totalTravelPositionOri, {
+						polyline = L.polyline(calculatedETA.totalTravelPosition, {
 							color: "red",
 						}).addTo(map);
 						// Set colour to the sidebar content
 						markers[5] = marker;
 					} else {
-						polyline.setLatLngs(totalTravelPositionOri);
+						polyline.setLatLngs(calculatedETA.totalTravelPosition);
 					}
 				}
 
@@ -621,6 +648,8 @@
 					}
 				}
 				var recordingDistance = false; // Variable to check if the bus has departed from the origin
+				totalTravelPosition.push(currentPosition); // Add the current position to the total travel position
+
 				if (
 					!recordingDistance &&
 					geod.Inverse(
@@ -641,12 +670,7 @@
 						0.115 &&
 					speed > 0
 				) {
-					recordingDistance = true;
 					travelledDistance = 0;
-				}
-
-				if (recordingDistance) {
-					totalTravelPosition.push(currentPosition); // Add the current position to the total travel position
 					// Calculate the distance travelled by the bus
 					for (var i = 1; i < totalTravelPosition.length; i++) {
 						travelledDistance +=
@@ -667,10 +691,8 @@
 						etaMinutes = Math.round(eta * 60); // Convert ETA to minutes
 					}
 
-					return { status: "Incoming", etaMinutes };
-				}
-
-				if (
+					return { status: "Incoming", etaMinutes, totalTravelPosition };
+				} else if (
 					geod.Inverse(
 						originPosition.lat,
 						originPosition.lng,
@@ -695,7 +717,9 @@
 					totalTravelPosition = [];
 					travelledDistance = 0;
 
-					return { status: "Arrived", etaMinutes: 0 };
+					return { status: "Arrived", etaMinutes: 0, totalTravelPosition };
+				} else {
+					return { status: "Incoming", etaMinutes, totalTravelPosition };
 				}
 			}
 
@@ -713,7 +737,7 @@
 							title: "APU",
 							image: "image/apu.jpg",
 							APIIT: [101.692805, 3.048179, 1.5],
-							LRT: [101.6917, 3.05823, 3.2],
+							"LRT - Bukit Jalil": [101.6917, 3.05823, 3.2],
 							Mosque: [101.68905, 3.0691, 4.9],
 							Fortune: [101.70678, 3.0368, 6.5],
 						},
@@ -727,7 +751,7 @@
 						properties: {
 							title: "APIIT",
 							image: "image/apiit.jpg",
-							LRT: [101.6917, 3.05823, 4.7],
+							"LRT - Bukit Jalil": [101.6917, 3.05823, 4.7],
 							Mosque: [101.68905, 3.0691, 8.4],
 							Fortune: [101.70678, 3.0368, 4.9],
 							APU: [101.7, 3.056, 2.1],
@@ -741,7 +765,7 @@
 							coordinates: [101.6917, 3.05823],
 						},
 						properties: {
-							title: "LRT",
+							title: "LRT - Bukit Jalil",
 							image: "image/lrt.jpg",
 							APIIT: [101.692805, 3.048179, 2.3],
 							APU: [101.7, 3.056, 3.8],
@@ -805,52 +829,6 @@
 				}
 			}
 
-			/*function getUnitInfo(
-				busPlate,
-				lng,
-				lat,
-				speed,
-				origin,
-				destination,
-				etaMinutes,
-				status
-			) {
-				// Print information about the unit
-				var text =
-					"<div><b>" +
-					busPlate +
-					"</b>" +
-					"<br/>" + // Add bus plate
-					"<b>Position:</b> " +
-					"lng:" +
-					lng +
-					", " +
-					"lat:" +
-					lat +
-					"<br/>" + // Add info about unit position
-					"<b>Speed:</b> " +
-					speed +
-					" km/h" +
-					"<br/>" + // Add info about unit speed
-					"<b>ETA </b> " +
-					origin +
-					"<b> to </b> " +
-					destination +
-					" = ";
-				if (etaMinutes != "No ETA available") {
-					if (etaMinutes >= 60) {
-						text += "No ETA available";
-					} else {
-						text += etaMinutes + " minutes";
-					}
-				} else {
-					text += etaMinutes;
-				}
-
-				text += "<br/>" + "<b>Status: </b> " + status + "<br/>";
-				return text;
-			}*/
-
 			function loadMessages() {
 				var sess = wialon.core.Session.getInstance(); // get instance of current Session
 				var to = sess.getServerTime(); // get ServerTime, it will be the end time
@@ -875,7 +853,9 @@
 						function (code, data) {
 							// loadInterval callback
 							if (code) {
-								msg(wialon.core.Errors.getErrorText(code));
+								msg(
+									"LoadMessage error " + wialon.core.Errors.getErrorText(code)
+								);
 								return;
 							} // exit if error code
 							else {
@@ -896,7 +876,7 @@
 					function (code, data) {
 						// getMessages callback
 						if (code) {
-							msg(wialon.core.Errors.getErrorText(code));
+							msg("ShowMessage error " + wialon.core.Errors.getErrorText(code));
 							return;
 						} // exit if error code
 						else if (data.length === 0) {
@@ -917,16 +897,19 @@
 								latLngs.push(latLng);
 							}
 						}
+						fetchAPI(units[0].getName())
+							.then(({ tripsTime, tripFromName, tripToName }) => {
+								// Use the desired values here
+								var origin = tripFromName;
+							})
+							.catch((error) => {
+								msg(error);
+							});
 
-						fetchAPI(
-							units[0].getName(),
-							(tripsTime, tripFromName, tripToName) => {
-								var origin = tripToName;
-							}
-						);
 						if (latLngs.length > 0) {
 							for (const feature of geojson.features) {
 								if (feature.properties.title == origin) {
+									//If the nearest location to the origin cannot be found in 80 messages, this function will return an error
 									var startPoint = {
 										lng: feature.geometry.coordinates[0],
 										lat: feature.geometry.coordinates[1],
@@ -980,83 +963,10 @@
 								} else {
 									polyline.setLatLngs(totalTravelPositionOri);
 								}
+							} else {
+								msg("nearestLocation not found");
 							}
 						}
-						/*let coordinates = [];
-
-						for (const feature of geojson.features) {
-							if (feature.properties.title == "APIIT") {
-								var originPosition = L.latLng(
-									feature.geometry.coordinates[1],
-									feature.geometry.coordinates[0]
-								); // Coordinates of origin
-							}
-
-							if (feature.properties.title == "APU") {
-								var destinationPosition = L.latLng(
-									feature.geometry.coordinates[1],
-									feature.geometry.coordinates[0]
-								); // Coordinates of destination
-							}
-						}
-						// Load the coordinate data from the text file
-						// and draw the polyline on the map
-						fetch("coordinate.txt")
-							.then((response) => response.text())
-							.then((data) => {
-								const lines = data.trim().split("\n");
-
-								let startFound = false;
-								let endFound = false;
-
-								lines.forEach((line) => {
-									const [longitude, latitude] = line.split("\t");
-									const coordinate = [
-										parseFloat(latitude),
-										parseFloat(longitude),
-									];
-
-									if (
-										!startFound &&
-										geod.Inverse(
-											originPosition.lat,
-											originPosition.lng,
-											parseFloat(latitude),
-											parseFloat(longitude)
-										).s12 /
-											1000 <=
-											0.1
-									) {
-										startFound = true;
-										coordinates.push(coordinate);
-									} else if (startFound && !endFound) {
-										coordinates.push(coordinate);
-
-										if (
-											geod.Inverse(
-												destinationPosition.lat,
-												destinationPosition.lng,
-												parseFloat(latitude),
-												parseFloat(longitude)
-											).s12 /
-												1000 <=
-											0.1
-										) {
-											endFound = true;
-										}
-									}
-								});
-								for (var i = 1; i < coordinates.length; i++) {
-									msg(coordinates[i - 1]);
-								}
-								const polyline = L.polyline(coordinates, {
-									color: "black",
-								}).addTo(map);
-								map.fitBounds(polyline.getBounds());
-							})
-							.catch((error) => {
-								console.error(error);
-							});*/
 					}
 				);
 			}
@@ -1069,13 +979,13 @@
 				// For more info about how to generate token check
 				// http://sdk.wialon.com/playground/demo/app_auth_token
 				wialon.core.Session.getInstance().loginToken(
-					"ff9282894325f1a14f50c669d90b4d94BEC99E6137A7BFD705F20694B4DC6F412156C4FA",
+					"ff9282894325f1a14f50c669d90b4d94D49F23EC3B166354A0F3E3D939A6E82B5A7F2106",
 					"", // try to login
 					function (code) {
 						// login callback
 						// if error code - print error message
 						if (code) {
-							msg(wialon.core.Errors.getErrorText(code));
+							msg("Session error " + wialon.core.Errors.getErrorText(code));
 							return;
 						}
 						msg("Logged successfully");
