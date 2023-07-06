@@ -3,7 +3,11 @@
 	<head>
 		<meta charset="utf-8" />
 		<title>Bus Tracking System</title>
-		<link rel="icon" type="image/ico" href="favicon.ico" />
+		<link
+			rel="shortcut icon"
+			href="https://d3s6gs1cfdg3qb.cloudfront.net/files/406806c75ad27a965c3d427f984636cde519ee10f8e1c61f9464cd2b0082f552.png"
+			type="image/x-icon"
+		/>
 		<!-- Map -->
 		<script
 			type="text/javascript"
@@ -23,42 +27,57 @@
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
 		<script>
-			function fetchAPI(busPlate) {
+			function fetchAPI(busPlate, previousTripTime, status) {
 				return new Promise((resolve, reject) => {
 					fetch("https://api.apiit.edu.my/transix-v2/schedule/active")
 						.then((response) => response.json())
 						.then((data) => {
 							const trips = data.trips;
 
-							// Get the current time
-							const currentTime = new Date();
-
 							// Initialize variables to store the desired values
 							let tripsTimeResult, tripFromNameResult, tripToNameResult;
-
 							// Iterate through each trip
 							trips.forEach((trip) => {
-								const tripsBusAssigned = trip.bus_assigned;
-								const tripsTime = new Date(trip.time).toLocaleTimeString([], {
-									hour: "2-digit",
-									minute: "2-digit",
-									hour12: true,
-								});
-								const tripFromName = trip.trip_from.name;
-								const tripToName = trip.trip_to.name;
+								const tripBusAssigned = trip.bus_assigned;
+								const tripTime = new Date(trip.time);
 
-								// Check if the bus assigned matches the desired value
-								if (tripsBusAssigned === busPlate) {
-									// Store the desired values
-									tripsTimeResult = tripsTime;
-									tripFromNameResult = tripFromName;
-									tripToNameResult = tripToName;
+								// Check if the bus assigned matches the desired value and the status is not "Delayed"
+								if (
+									tripBusAssigned === busPlate &&
+									status === "Arrived" &&
+									previousTripTime < getCurrentTime()
+								) {
+									// Check if the tripTime is later than previousTime
+									if (tripTime > previousTripTime) {
+										// Update the result if tripTime is closer to previousTime
+										if (!tripsTimeResult || tripTime < tripsTimeResult) {
+											tripsTimeResult = tripTime;
+											tripFromNameResult = trip.trip_from.name;
+											tripToNameResult = trip.trip_to.name;
+											busPreviousTripTimeAndStatus.push([tripTime, "Incoming"]); // Next trip time, origin, destionation and status
+										}
+									}
+								} else if (tripBusAssigned === busPlate) {
+									// Update the result if tripsTime is equal to previousTime
+									tripsTimeResult = previousTripTime;
+									tripFromNameResult = trip.trip_from.name;
+									tripToNameResult = trip.trip_to.name;
 								}
 							});
 
+							// Format the result time as "hh:mm AM/PM"
+							const formattedTime =
+								tripsTimeResult instanceof Date
+									? tripsTimeResult.toLocaleTimeString([], {
+											hour: "2-digit",
+											minute: "2-digit",
+											hour12: true,
+									  })
+									: "";
+
 							// Resolve the Promise with the desired values
 							resolve({
-								tripsTime: tripsTimeResult,
+								tripTime: formattedTime,
 								tripFromName: tripFromNameResult,
 								tripToName: tripToNameResult,
 							});
@@ -72,9 +91,11 @@
 			var map,
 				units = [],
 				markers = [], // Initialize the markers array
+				busPreviousTripTimeAndStatus = [],
 				polyline,
 				nearestLocation,
 				totalTravelPositionOri = [],
+				busPopups = [],
 				mapWaypts = [],
 				geod = geodesic.Geodesic.WGS84;
 
@@ -84,7 +105,7 @@
 					busPlate: "ABC123",
 					origin: "APU",
 					destination: "LRT - Bukit Jalil",
-					schedule: "4:00 AM",
+					schedule: "10:00 AM",
 					status: "Incoming",
 					etaMinutes: "No ETA available",
 					speed: 60,
@@ -169,13 +190,18 @@
 		<div id="sidebar">
 			<!-- <div id="sidebar-header">
 				<h2>LRT - BUKIT JALIL</h2>
-				<h2>FORTUNE PARK</h2>
+				<h2>"Fortune Park" PARK</h2>
 				<h2>APIIT</h2>
 				<h2>MOSQUE (Friday Only)</h2>
 				<h2>APU</h2>
 			</div> -->
 			<div id="sidebar-content">
 				<script>
+					function getCurrentTime() {
+						const busTime = new Date();
+						return busTime;
+					}
+
 					function updateSidebar(
 						busPlate,
 						schedule,
@@ -204,7 +230,7 @@
 								etaTime = "No ETA available";
 							}
 						} else {
-							if (etaMinutes >= 60) {
+							if (etaMinutes >= 60 || etaMinutes == 0) {
 								etaTime = "No ETA available";
 							} else {
 								// Create a new Date object
@@ -246,6 +272,35 @@
 									// Create a string representation of the ETA time
 									var etaTime =
 										adjustedHours + ":" + adjustedMinutes + " " + etaAmPm;
+
+									// Remove Delayed content after 15 minutes
+									const sidebarContent =
+										document.getElementById("sidebar-content");
+									const busInfoElements =
+										document.querySelectorAll("[id^='bus-info-']");
+									const divToRemoveDelayed =
+										document.getElementById("bus-info-Delayed");
+
+									const removeDivDelayed = () => {
+										divToRemoveDelayed.parentNode.removeChild(
+											divToRemoveDelayed
+										);
+									};
+									msg(
+										"current minutes: " +
+											hours * 60 +
+											minutes +
+											"difference: " +
+											hours * 60 +
+											minutes -
+											calScheduleTotalMinutes(schedule)
+									); //Test correct or not
+									if (
+										hours * 60 + minutes - calScheduleTotalMinutes(schedule) >
+										15
+									) {
+										removeDivDelayed();
+									}
 								} else {
 									// Calculate the adjusted hours and minutes
 									var adjustedHours = hours + Math.floor(totalMinutes / 60);
@@ -270,6 +325,8 @@
 								}
 							}
 						}
+
+						busPreviousTripTimeAndStatus[0][1] = status;
 
 						const sidebarContent = document.getElementById("sidebar-content");
 						const busInfoElements =
@@ -394,7 +451,7 @@
 		<script>
 			// Print message to log
 			function msg(text) {
-				//$("#log").prepend(text + "<br/>");
+				$("#log").prepend(text + "<br/>");
 			} //Uncomment to enable log
 
 			function init() {
@@ -441,7 +498,46 @@
 						if (!unit) return; // exit if no unit
 						var position = unit.getPosition(); // get unit position
 						if (!position) return; // exit if no position
+
+						// Loop through the existing busPopups array
+						for (let i = 0; i < busPopups.length; i++) {
+							// Check if the content of the current popup matches the busPlate
+							if (
+								busPopups[i].getContent() ==
+								"<b>" + units[0].getName() + "</b>"
+							) {
+								// Remove the matching popup
+								map.removeLayer(busPopups[i]);
+							}
+						}
+
 						if (map) {
+							// Loop through the existing busPopups array
+							for (let i = 0; i < busPopups.length; i++) {
+								// Check if the content of the current popup matches the busPlate
+								if (
+									busPopups[i].getContent() ==
+									"<b>" + units[0].getName() + "</b>"
+								) {
+									// Remove the matching popup
+									map.removeLayer(busPopups[i]);
+								}
+							}
+
+							// Create a new popup
+							var popup = L.popup({
+								closeOnClick: false,
+								autoClose: false,
+								autoPan: false,
+								closeButton: false,
+							})
+								.setLatLng({ lat: position.y, lng: position.x })
+								.setContent("<b>" + units[0].getName() + "</b>");
+
+							// Add the new popup to the map and the busPopups array
+							map.addLayer(popup);
+							busPopups.push(popup);
+
 							var icon = L.icon({
 								iconUrl: unit.getIconUrl(32),
 								iconAnchor: [16, 16],
@@ -452,19 +548,19 @@
 									{ lat: position.y, lng: position.x },
 									{ icon: icon }
 								).addTo(map);
+
 								markers[5] = marker;
 							} else {
 								marker.setLatLng({ lat: position.y, lng: position.x });
-								l;
 								marker.setIcon(icon);
 							}
 
-							fetchAPI(units[0].getName())
-								.then(({ tripsTime, tripFromName, tripToName }) => {
+							fetchAPI(units[0].getName(), getCurrentTime(), "Arrived") //current time, Arrived (Initial)
+								.then(({ tripTime, tripFromName, tripToName }) => {
 									// Use the desired values here
 									updateSidebar(
 										units[0].getName(),
-										tripsTime,
+										tripTime,
 										"Incoming",
 										"No ETA available",
 										tripFromName,
@@ -475,7 +571,25 @@
 								.catch((error) => {
 									msg(error);
 								});
-							// Update the sidebar content
+
+							//Demo Schedule Delayed Purpose
+							/*fetchAPI(units[0].getName(), "08:15 AM", "Delayed") //current time, incoming
+								.then(({ tripTime, tripFromName, tripToName }) => {
+									// Use the desired values here
+									updateSidebar(
+										units[0].getName(),
+										tripTime,
+										"Delayed",
+										"No ETA available",
+										tripFromName,
+										tripToName,
+										(color = "red")
+									);
+									msg(tripTime + " " + tripFromName + " " + tripToName);
+								})
+								.catch((error) => {
+									msg(error);
+								});*/
 						}
 
 						//Demo purpose
@@ -498,6 +612,7 @@
 								demoRun(bus, 4, icon);
 							}, 1500);
 						}, 10000);
+
 						unitEventID = unit.addListener("messageRegistered", showData); // register event when we will receive message
 					}
 				);
@@ -531,9 +646,33 @@
 							color: bus.color, // Assign a unique color for each bus
 						}).addTo(map);
 
-						// Set colour to the sidebar content
-
 						if (map) {
+							// Loop through the existing busPopups array
+							for (let i = 0; i < busPopups.length; i++) {
+								// Check if the content of the current popup matches the busPlate
+								if (
+									busPopups[i].getContent() ==
+									"<b>" + bus.busPlate + "</b>"
+								) {
+									// Remove the matching popup
+									map.removeLayer(busPopups[i]);
+								}
+							}
+
+							// Create a new popup
+							var popup = L.popup({
+								closeOnClick: false,
+								autoClose: false,
+								autoPan: false,
+								closeButton: false,
+							})
+								.setLatLng(currentCoordinates)
+								.setContent("<b>" + bus.busPlate + "</b>");
+
+							// Add the new popup to the map and the busPopups array
+							map.addLayer(popup);
+							busPopups.push(popup);
+
 							var marker = markers[index]; // Retrieve the marker based on the index
 							if (!marker) {
 								marker = L.marker(
@@ -576,42 +715,77 @@
 
 				var currentPosition = L.latLng(data.pos.y, data.pos.x); // Current position of the bus
 
-				fetchAPI(units[0].getName())
-					.then(({ tripsTime, tripFromName, tripToName }) => {
+				fetchAPI(
+					units[0].getName(),
+					busPreviousTripTimeAndStatus[0][0],
+					busPreviousTripTimeAndStatus[0][1]
+				)
+					.then(({ tripTime, tripFromName, tripToName }) => {
 						// Use the desired values here
-						calculatedETA = calculateETA(
-							totalTravelPositionOri,
-							currentPosition,
-							tripFromName,
-							tripToName,
-							data.pos.s
-						);
-
-						// Update the sidebar content
-						updateSidebar(
-							units[0].getName(),
-							tripsTime,
-							calculatedETA.status,
-							calculatedETA.etaMinutes,
-							tripFromName,
-							tripToName,
-							(color = "red")
-						);
+						newTripTime = tripTime;
+						newTripFromName = tripFromName;
+						newTripToName = tripToName;
 					})
 					.catch((error) => {
 						msg(error);
 					});
 
-				if (map) {
-					// check if map created
-					var marker = markers[5];
+				calculatedETA = calculateETA(
+					totalTravelPositionOri,
+					currentPosition,
+					newTripFromName,
+					newTripToName,
+					data.pos.s
+				);
 
+				// Update the sidebar content
+				updateSidebar(
+					units[0].getName(),
+					newTripTime,
+					calculatedETA.status,
+					calculatedETA.etaMinutes,
+					newTripFromName,
+					newTripToName,
+					(color = "red")
+				);
+
+				// Update the previous trip time and status
+				busPreviousTripTimeAndStatus[0][1] = calculatedETA.status;
+
+				if (map) {
+					// Loop through the existing busPopups array
+					for (let i = 0; i < busPopups.length; i++) {
+						// Check if the content of the current popup matches the busPlate
+						if (
+							busPopups[i].getContent() ==
+							"<b>" + units[0].getName() + "</b>"
+						) {
+							// Remove the matching popup
+							map.removeLayer(busPopups[i]);
+						}
+					}
+
+					// Create a new popup
+					var popup = L.popup({
+						closeOnClick: false,
+						autoClose: false,
+						autoPan: false,
+						closeButton: false,
+					})
+						.setLatLng({ lat: position.y, lng: position.x })
+						.setContent("<b>" + units[0].getName() + "</b>");
+
+					// Add the new popup to the map and the busPopups array
+					map.addLayer(popup);
+					busPopups.push(popup);
+
+					var marker = markers[5];
 					marker.setLatLng({ lat: data.pos.y, lng: data.pos.x });
 					if (!polyline) {
 						polyline = L.polyline(calculatedETA.totalTravelPosition, {
 							color: "red",
 						}).addTo(map);
-						// Set colour to the sidebar content
+
 						markers[5] = marker;
 					} else {
 						polyline.setLatLngs(calculatedETA.totalTravelPosition);
@@ -633,8 +807,14 @@
 				speed
 			) {
 				var etaMinutes = "No ETA available";
+
+				// Remove trailing space from origin if it exists
+				if (origin.endsWith(" ")) {
+					origin = origin.slice(0, -1);
+				}
+
 				for (const feature of geojson.features) {
-					if (feature.properties.title == origin) {
+					if (feature.properties.title === origin) {
 						var originPosition = L.latLng(
 							feature.geometry.coordinates[1],
 							feature.geometry.coordinates[0]
@@ -642,8 +822,7 @@
 						var destinationPosition = L.latLng(
 							feature.properties[destination][1],
 							feature.properties[destination][0]
-						);
-						// Coordinates of destination
+						); // Coordinates of destination
 						var totalDistance = feature.properties[destination][2]; // Distance between origin and destination
 					}
 				}
@@ -739,7 +918,7 @@
 							APIIT: [101.692805, 3.048179, 1.5],
 							"LRT - Bukit Jalil": [101.6917, 3.05823, 3.2],
 							Mosque: [101.68905, 3.0691, 4.9],
-							Fortune: [101.70678, 3.0368, 6.5],
+							"Fortune Park": [101.70678, 3.0368, 6.5],
 						},
 					},
 					{
@@ -753,7 +932,7 @@
 							image: "image/apiit.jpg",
 							"LRT - Bukit Jalil": [101.6917, 3.05823, 4.7],
 							Mosque: [101.68905, 3.0691, 8.4],
-							Fortune: [101.70678, 3.0368, 4.9],
+							"Fortune Park": [101.70678, 3.0368, 4.9],
 							APU: [101.7, 3.056, 2.1],
 						},
 					},
@@ -779,7 +958,7 @@
 							coordinates: [101.70678, 3.0368],
 						},
 						properties: {
-							title: "Fortune",
+							title: "Fortune Park",
 							image: "image/fortune.jpg",
 							APIIT: [101.692805, 3.048179, 4.2],
 							APU: [101.7, 3.056, 3.9],
@@ -803,7 +982,7 @@
 			};
 
 			function initMap() {
-				map = L.map("map").setView({ lng: 101.7006, lat: 3.0554 }, 15);
+				map = L.map("map").setView({ lng: 101.7006, lat: 3.0541 }, 16);
 				L.tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png", {
 					attribution: '&copy; <a href="http://gurtam.com">Gurtam</a>',
 				}).addTo(map);
@@ -825,7 +1004,6 @@
 							}),
 						}
 					).addTo(map);
-					//.bindPopup(`<h3>${feature.properties.title}</h3>`);
 				}
 			}
 
@@ -897,8 +1075,12 @@
 								latLngs.push(latLng);
 							}
 						}
-						fetchAPI(units[0].getName())
-							.then(({ tripsTime, tripFromName, tripToName }) => {
+						fetchAPI(
+							units[0].getName(),
+							busPreviousTripTimeAndStatus[0][0],
+							busPreviousTripTimeAndStatus[0][1]
+						)
+							.then(({ tripTime, tripFromName, tripToName }) => {
 								// Use the desired values here
 								var origin = tripFromName;
 							})
