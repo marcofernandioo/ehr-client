@@ -27,6 +27,7 @@
 			href="//cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.2/leaflet.css"
 		/>
 		<script>
+			// Fetch trip time, origin and destination from APU API
 			function fetchAPI(busPlate, previousTripTime, status) {
 				return new Promise((resolve, reject) => {
 					fetch("https://api.apiit.edu.my/transix-v2/schedule/active")
@@ -42,19 +43,19 @@
 								const tripTime = new Date(trip.time);
 
 								// Check if the bus assigned matches the desired value and the status is not "Delayed"
-								if (
-									tripBusAssigned === busPlate &&
-									status === "Arrived" &&
-									previousTripTime < getCurrentTime()
-								) {
+								if (tripBusAssigned === busPlate && status === "Arrived") {
 									// Check if the tripTime is later than previousTime
 									if (tripTime > previousTripTime) {
 										// Update the result if tripTime is closer to previousTime
 										if (!tripsTimeResult || tripTime < tripsTimeResult) {
 											tripsTimeResult = tripTime;
+											// For testing --> new Date("Wed Jul 12 2023 10:22:00 GMT+0800 (Malaysia Time)");
 											tripFromNameResult = trip.trip_from.name;
 											tripToNameResult = trip.trip_to.name;
-											busPreviousTripTimeAndStatus.push([tripTime, "Incoming"]); // Next trip time, origin, destionation and status
+											busPreviousTripTimeAndStatus[0] = [
+												tripsTimeResult,
+												"Incoming",
+											]; // Next trip time, origin, destionation and status
 										}
 									}
 								} else if (tripBusAssigned === busPlate) {
@@ -171,6 +172,7 @@
 		<div id="datetime"></div>
 
 		<script>
+			// Display date and time on the top right of the page
 			function updateDateTime() {
 				var now = new Date();
 				var dateTimeElement = document.getElementById("datetime");
@@ -211,26 +213,28 @@
 						destination,
 						color
 					) {
+						// Create a new Date object
+						var currentDate = new Date();
+
+						// Extract the current time components
+						var hours = currentDate.getHours();
+						var minutes = currentDate.getMinutes();
+
+						// Convert current time to minutes
+						var currentTotalMinutes = hours * 60 + minutes;
+
 						if (etaMinutes == "No ETA available") {
 							etaTime = "No ETA available";
 
-							// Create a new Date object
-							var currentDate = new Date();
-
-							// Extract the current time components
-							var hours = currentDate.getHours();
-							var minutes = currentDate.getMinutes();
-
-							// Convert current time to minutes
-							var currentTotalMinutes = hours * 60 + minutes;
-
 							// Check if the current time is later than the schedule time
-							if (currentTotalMinutes > calScheduleTotalMinutes(schedule)) {
+							if (
+								currentTotalMinutes > calScheduleTotalMinutes(schedule) &&
+								status != "Arrived"
+							) {
 								status = "Delayed";
-								etaTime = "No ETA available";
 							}
 						} else {
-							if (etaMinutes >= 60 || etaMinutes == 0) {
+							if (etaMinutes >= 60 || etaMinutes <= 0) {
 								etaTime = "No ETA available";
 							} else {
 								// Create a new Date object
@@ -248,7 +252,8 @@
 								// Check if the bus is delayed
 								if (
 									etaTimeTotalMinutes > calScheduleTotalMinutes(schedule) &&
-									etaMinutes > 0
+									etaMinutes > 0 &&
+									status != "Arrived"
 								) {
 									status = "Delayed";
 									// Increase etaTime by 5 minutes
@@ -272,35 +277,6 @@
 									// Create a string representation of the ETA time
 									var etaTime =
 										adjustedHours + ":" + adjustedMinutes + " " + etaAmPm;
-
-									// Remove Delayed content after 15 minutes
-									const sidebarContent =
-										document.getElementById("sidebar-content");
-									const busInfoElements =
-										document.querySelectorAll("[id^='bus-info-']");
-									const divToRemoveDelayed =
-										document.getElementById("bus-info-Delayed");
-
-									const removeDivDelayed = () => {
-										divToRemoveDelayed.parentNode.removeChild(
-											divToRemoveDelayed
-										);
-									};
-									msg(
-										"current minutes: " +
-											hours * 60 +
-											minutes +
-											"difference: " +
-											hours * 60 +
-											minutes -
-											calScheduleTotalMinutes(schedule)
-									); //Test correct or not
-									if (
-										hours * 60 + minutes - calScheduleTotalMinutes(schedule) >
-										15
-									) {
-										removeDivDelayed();
-									}
 								} else {
 									// Calculate the adjusted hours and minutes
 									var adjustedHours = hours + Math.floor(totalMinutes / 60);
@@ -331,18 +307,6 @@
 						const sidebarContent = document.getElementById("sidebar-content");
 						const busInfoElements =
 							document.querySelectorAll("[id^='bus-info-']");
-
-						// Get a reference to the div element
-						const divToRemove = document.getElementById("bus-info-Arrived");
-
-						// Function to remove the div
-						const removeDiv = () => {
-							divToRemove.parentNode.removeChild(divToRemove);
-						};
-
-						// Set a timeout to remove the div after 1 minutes (60,000 milliseconds)
-						setTimeout(removeDiv, 1000);
-
 						if (busInfoElements.length > 0) {
 							// Update the existing sidebar content
 
@@ -397,6 +361,70 @@
 							newBusInfo.style.borderColor = color;
 							sidebarContent.appendChild(newBusInfo);
 						}
+
+						msg(
+							currentTotalMinutes +
+								" " +
+								calScheduleTotalMinutes(schedule) +
+								" " +
+								status
+						);
+						msg(currentTotalMinutes - calScheduleTotalMinutes(schedule));
+						// Get a reference to the div element to remove for "Delayed" schedule
+						const divToRemoveDelayed =
+							document.getElementById("bus-info-Delayed");
+
+						// Function to remove the div for "Delayed" schedule
+						const removeDivDelayed = () => {
+							if (divToRemoveDelayed && divToRemoveDelayed.parentNode) {
+								divToRemoveDelayed.parentNode.removeChild(divToRemoveDelayed);
+							}
+						};
+
+						// Function to check and execute removeDivDelayed()
+						const checkAndRemoveDelayed = () => {
+							if (
+								currentTotalMinutes - calScheduleTotalMinutes(schedule) >=
+								5
+							) {
+								busPreviousTripTimeAndStatus[0][1] = "Arrived";
+								removeDivDelayed();
+							}
+						};
+
+						// Execute removeDivDelayed() initially
+						checkAndRemoveDelayed();
+
+						// Set up a timer to periodically check and execute removeDivDelayed()
+						setInterval(checkAndRemoveDelayed, 60000); // Check every 1 minute (adjust interval as needed)
+
+						// Get a reference to the div element to remove for "Arrived" schedule
+						const divToRemoveArrived =
+							document.getElementById("bus-info-Arrived");
+
+						// Function to remove the div for "Arrived" schedule
+						const removeDivArrived = () => {
+							if (divToRemoveArrived && divToRemoveArrived.parentNode) {
+								divToRemoveArrived.parentNode.removeChild(divToRemoveArrived);
+							}
+						};
+
+						// Function to check and execute removeDivArrived()
+						const checkAndRemoveArrived = () => {
+							if (
+								currentTotalMinutes - calScheduleTotalMinutes(schedule) >=
+								3
+							) {
+								busPreviousTripTimeAndStatus[0][1] = "Arrived";
+								removeDivArrived();
+							}
+						};
+
+						// Execute removeDivArrived() initially
+						checkAndRemoveArrived();
+
+						// Set up a timer to periodically check and execute removeDivArrived()
+						setInterval(checkAndRemoveArrived, 60000); // Check every 1 minute (adjust interval as needed)
 					}
 
 					function createBusInfoElement(
@@ -499,18 +527,6 @@
 						var position = unit.getPosition(); // get unit position
 						if (!position) return; // exit if no position
 
-						// Loop through the existing busPopups array
-						for (let i = 0; i < busPopups.length; i++) {
-							// Check if the content of the current popup matches the busPlate
-							if (
-								busPopups[i].getContent() ==
-								"<b>" + units[0].getName() + "</b>"
-							) {
-								// Remove the matching popup
-								map.removeLayer(busPopups[i]);
-							}
-						}
-
 						if (map) {
 							// Loop through the existing busPopups array
 							for (let i = 0; i < busPopups.length; i++) {
@@ -571,29 +587,10 @@
 								.catch((error) => {
 									msg(error);
 								});
-
-							//Demo Schedule Delayed Purpose
-							/*fetchAPI(units[0].getName(), "08:15 AM", "Delayed") //current time, incoming
-								.then(({ tripTime, tripFromName, tripToName }) => {
-									// Use the desired values here
-									updateSidebar(
-										units[0].getName(),
-										tripTime,
-										"Delayed",
-										"No ETA available",
-										tripFromName,
-										tripToName,
-										(color = "red")
-									);
-									msg(tripTime + " " + tripFromName + " " + tripToName);
-								})
-								.catch((error) => {
-									msg(error);
-								});*/
 						}
 
 						//Demo purpose
-						for (let i = 0; i < 4; i++) {
+						/*for (let i = 0; i < 4; i++) {
 							var bus = buses[i];
 							demoRun(bus, i, icon);
 						}
@@ -611,7 +608,7 @@
 							setInterval(function () {
 								demoRun(bus, 4, icon);
 							}, 1500);
-						}, 10000);
+						}, 10000);*/
 
 						unitEventID = unit.addListener("messageRegistered", showData); // register event when we will receive message
 					}
@@ -639,7 +636,8 @@
 							currentCoordinates,
 							bus.origin,
 							bus.destination,
-							bus.speed
+							bus.speed,
+							bus.schedule
 						);
 
 						const polyline = L.polyline(totalCoordinates, {
@@ -730,27 +728,32 @@
 						msg(error);
 					});
 
+				// If the bus is not start from origin, it cannot fetch the history data, hence the totalTravelPositionOri is empty and calculateETA cannot function well.
+				// So, when the second bus location is updated, it will pushed into the totalTravelPositionOri and the calculateETA will be able to function.
 				calculatedETA = calculateETA(
 					totalTravelPositionOri,
 					currentPosition,
 					newTripFromName,
 					newTripToName,
-					data.pos.s
+					data.pos.s,
+					newTripTime
 				);
 
-				// Update the sidebar content
-				updateSidebar(
-					units[0].getName(),
-					newTripTime,
-					calculatedETA.status,
-					calculatedETA.etaMinutes,
-					newTripFromName,
-					newTripToName,
-					(color = "red")
-				);
-
+				//If the last location is not the same as the current location, it will update the sidebar and the previous trip status
+				if (totalTravelPositionOri[length - 1] != currentPosition) {
+					// Update the sidebar content
+					updateSidebar(
+						units[0].getName(),
+						newTripTime,
+						calculatedETA.status,
+						calculatedETA.etaMinutes,
+						newTripFromName,
+						newTripToName,
+						(color = "red")
+					);
+				}
 				// Update the previous trip time and status
-				busPreviousTripTimeAndStatus[0][1] = calculatedETA.status;
+				busPreviousTripTimeAndStatus[0][1] = calculatedETA.status; //Check why the next trip time is not updated after arrived/ delayed
 
 				if (map) {
 					// Loop through the existing busPopups array
@@ -772,7 +775,7 @@
 						autoPan: false,
 						closeButton: false,
 					})
-						.setLatLng({ lat: position.y, lng: position.x })
+						.setLatLng({ lat: data.pos.y, lng: data.pos.x })
 						.setContent("<b>" + units[0].getName() + "</b>");
 
 					// Add the new popup to the map and the busPopups array
@@ -791,12 +794,6 @@
 						polyline.setLatLngs(calculatedETA.totalTravelPosition);
 					}
 				}
-
-				/*// Demo purpose
-				for (let i = 0; i < buses.length; i++) {
-					var bus = buses[i];
-					demoRun(bus, i);
-				}*/
 			}
 
 			function calculateETA(
@@ -804,7 +801,8 @@
 				currentPosition,
 				origin,
 				destination,
-				speed
+				speed,
+				schedule
 			) {
 				var etaMinutes = "No ETA available";
 
@@ -838,7 +836,7 @@
 						currentPosition.lng
 					).s12 /
 						1000 >=
-						0.115 &&
+						0.118 &&
 					geod.Inverse(
 						destinationPosition.lat,
 						destinationPosition.lng,
@@ -846,8 +844,16 @@
 						currentPosition.lng
 					).s12 /
 						1000 >=
-						0.115 &&
-					speed > 0
+						0.118 &&
+					speed > 0 &&
+					calScheduleTotalMinutes(schedule) -
+						(getCurrentTime().getHours() * 60 +
+							getCurrentTime().getMinutes()) <=
+						15 &&
+					calScheduleTotalMinutes(schedule) -
+						(getCurrentTime().getHours() * 60 +
+							getCurrentTime().getMinutes()) >=
+						-15 // It will start to calculate ETA when the current time is 15 minutes before the schedule time
 				) {
 					travelledDistance = 0;
 					// Calculate the distance travelled by the bus
@@ -879,7 +885,7 @@
 						currentPosition.lng
 					).s12 /
 						1000 >=
-						0.115 &&
+						0.118 &&
 					geod.Inverse(
 						destinationPosition.lat,
 						destinationPosition.lng,
@@ -887,7 +893,7 @@
 						currentPosition.lng
 					).s12 /
 						1000 <=
-						0.115
+						0.118
 				) {
 					// The bus has arrived at the destination point
 					//Reset the variables
