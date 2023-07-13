@@ -229,13 +229,20 @@
 							// Check if the current time is later than the schedule time
 							if (
 								currentTotalMinutes > calScheduleTotalMinutes(schedule) &&
-								status != "Arrived"
+								status !== "Arrived"
 							) {
 								status = "Delayed";
 							}
 						} else {
 							if (etaMinutes >= 60 || etaMinutes <= 0) {
 								etaTime = "No ETA available";
+								// Check if the current time is later than the schedule time
+								if (
+									currentTotalMinutes > calScheduleTotalMinutes(schedule) &&
+									status !== "Arrived"
+								) {
+									status = "Delayed";
+								}
 							} else {
 								// Create a new Date object
 								var currentDate = new Date();
@@ -253,7 +260,7 @@
 								if (
 									etaTimeTotalMinutes > calScheduleTotalMinutes(schedule) &&
 									etaMinutes > 0 &&
-									status != "Arrived"
+									status !== "Arrived"
 								) {
 									status = "Delayed";
 									// Increase etaTime by 5 minutes
@@ -325,11 +332,13 @@
 
 							if (existingBusInfo) {
 								// Update the existing bus info
+								const scheduleElement =
+									existingBusInfo.querySelector("#schedule");
 								const statusElement = existingBusInfo.querySelector("#status");
 								const etaElement = existingBusInfo.querySelector("#eta");
 								const destinationElement =
 									existingBusInfo.querySelector("#destination");
-
+								scheduleElement.innerHTML = "<b>Schedule: </b>" + schedule;
 								statusElement.innerHTML = "<b>Status: </b>" + status;
 								etaElement.innerHTML = "<b>ETA: </b>" + etaTime;
 								destinationElement.innerHTML =
@@ -378,6 +387,7 @@
 						const removeDivDelayed = () => {
 							if (divToRemoveDelayed && divToRemoveDelayed.parentNode) {
 								divToRemoveDelayed.parentNode.removeChild(divToRemoveDelayed);
+								busPreviousTripTimeAndStatus[0][1] = "Arrived";
 							}
 						};
 
@@ -385,10 +395,10 @@
 						const checkAndRemoveDelayed = () => {
 							if (
 								currentTotalMinutes - calScheduleTotalMinutes(schedule) >=
-								5
+								15
 							) {
-								busPreviousTripTimeAndStatus[0][1] = "Arrived";
 								removeDivDelayed();
+								clearInterval(intervalId);
 							}
 						};
 
@@ -396,7 +406,7 @@
 						checkAndRemoveDelayed();
 
 						// Set up a timer to periodically check and execute removeDivDelayed()
-						setInterval(checkAndRemoveDelayed, 60000); // Check every 1 minute (adjust interval as needed)
+						let intervalId = setInterval(checkAndRemoveDelayed, 60000); // Check every 1 minute (adjust interval as needed)
 
 						// Get a reference to the div element to remove for "Arrived" schedule
 						const divToRemoveArrived =
@@ -406,6 +416,7 @@
 						const removeDivArrived = () => {
 							if (divToRemoveArrived && divToRemoveArrived.parentNode) {
 								divToRemoveArrived.parentNode.removeChild(divToRemoveArrived);
+								busPreviousTripTimeAndStatus[0][1] = "Arrived";
 							}
 						};
 
@@ -413,10 +424,10 @@
 						const checkAndRemoveArrived = () => {
 							if (
 								currentTotalMinutes - calScheduleTotalMinutes(schedule) >=
-								3
+								5
 							) {
-								busPreviousTripTimeAndStatus[0][1] = "Arrived";
 								removeDivArrived();
+								clearInterval(intervalId);
 							}
 						};
 
@@ -424,7 +435,7 @@
 						checkAndRemoveArrived();
 
 						// Set up a timer to periodically check and execute removeDivArrived()
-						setInterval(checkAndRemoveArrived, 60000); // Check every 1 minute (adjust interval as needed)
+						intervalId = setInterval(checkAndRemoveArrived, 60000); // Check every 1 minute (adjust interval as needed)
 					}
 
 					function createBusInfoElement(
@@ -712,7 +723,7 @@
 				msg(appended); // writing to log message about this event
 
 				var currentPosition = L.latLng(data.pos.y, data.pos.x); // Current position of the bus
-
+				msg("Before fetchAPI: " + busPreviousTripTimeAndStatus);
 				fetchAPI(
 					units[0].getName(),
 					busPreviousTripTimeAndStatus[0][0],
@@ -727,7 +738,7 @@
 					.catch((error) => {
 						msg(error);
 					});
-
+				msg("Time from fetchAPI: " + newTripTime);
 				// If the bus is not start from origin, it cannot fetch the history data, hence the totalTravelPositionOri is empty and calculateETA cannot function well.
 				// So, when the second bus location is updated, it will pushed into the totalTravelPositionOri and the calculateETA will be able to function.
 				calculatedETA = calculateETA(
@@ -738,20 +749,17 @@
 					data.pos.s,
 					newTripTime
 				);
-
-				//If the last location is not the same as the current location, it will update the sidebar and the previous trip status
-				if (totalTravelPositionOri[length - 1] != currentPosition) {
-					// Update the sidebar content
-					updateSidebar(
-						units[0].getName(),
-						newTripTime,
-						calculatedETA.status,
-						calculatedETA.etaMinutes,
-						newTripFromName,
-						newTripToName,
-						(color = "red")
-					);
-				}
+				msg("After calculateETA: " + calculatedETA.status);
+				// Update the sidebar content
+				updateSidebar(
+					units[0].getName(),
+					newTripTime,
+					calculatedETA.status,
+					calculatedETA.etaMinutes,
+					newTripFromName,
+					newTripToName,
+					(color = "red")
+				);
 				// Update the previous trip time and status
 				busPreviousTripTimeAndStatus[0][1] = calculatedETA.status; //Check why the next trip time is not updated after arrived/ delayed
 
@@ -849,7 +857,7 @@
 					calScheduleTotalMinutes(schedule) -
 						(getCurrentTime().getHours() * 60 +
 							getCurrentTime().getMinutes()) <=
-						15 &&
+						20 &&
 					calScheduleTotalMinutes(schedule) -
 						(getCurrentTime().getHours() * 60 +
 							getCurrentTime().getMinutes()) >=
@@ -893,7 +901,15 @@
 						currentPosition.lng
 					).s12 /
 						1000 <=
-						0.118
+						0.118 &&
+					calScheduleTotalMinutes(schedule) -
+						(getCurrentTime().getHours() * 60 +
+							getCurrentTime().getMinutes()) <=
+						20 &&
+					calScheduleTotalMinutes(schedule) -
+						(getCurrentTime().getHours() * 60 +
+							getCurrentTime().getMinutes()) >=
+						-15 // It will start to calculate ETA when the current time is 15 minutes before the schedule time
 				) {
 					// The bus has arrived at the destination point
 					//Reset the variables
@@ -1167,7 +1183,7 @@
 				// For more info about how to generate token check
 				// http://sdk.wialon.com/playground/demo/app_auth_token
 				wialon.core.Session.getInstance().loginToken(
-					"ff9282894325f1a14f50c669d90b4d94D49F23EC3B166354A0F3E3D939A6E82B5A7F2106",
+					"ff9282894325f1a14f50c669d90b4d947397E42300F90479E8BE7C78FD8E7FA0CD15A732",
 					"", // try to login
 					function (code) {
 						// login callback
