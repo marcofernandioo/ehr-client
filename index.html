@@ -1290,7 +1290,17 @@
 
       // Initialize the map.
       function initMap() {
-        map = L.map("map").setView({ lng: 101.7006, lat: 3.0541 }, 16);
+        // const southWest = L.latLng(3.04603, 101.7151); // Example coordinates
+        // const northEast = L.latLng(3.062840, 101.6847); // Example coordinates
+        // const bounds = L.latLngBounds(southWest, northEast);
+        map = L.map("map", {
+          scrollWheelZoom: false,
+          dragging: false,
+          zoomSnap: 0.1,
+          zoomDelta: 0.1,
+          doubleClickZoom: false,
+        })
+        .setView({ lng: 101.6960, lat: 3.0545 }, 16);
         L.tileLayer("http://{s}.tile.osm.org/{z}/{x}/{y}.png", {
           attribution: '&copy; <a href="http://gurtam.com">Gurtam</a>',
         }).addTo(map);

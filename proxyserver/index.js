@@ -48,7 +48,6 @@ app.get('/coordinate/:id/:sid', async (req, res) => {
         })
 })
 
-
 // Get SID
 app.get('/sid', async (req, res) => {
     const token = "ff9282894325f1a14f50c669d90b4d94B3B827535837E314D93DA8EA7F61AE310D571874";
