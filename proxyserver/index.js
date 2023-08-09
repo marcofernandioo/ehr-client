@@ -1,3 +1,7 @@
+// This is the file of our reverse proxy server.
+// Where it is used to bypass the Wialon API CORS restrictions 
+// and serve our static HTML CSS files and images.
+
 const express = require('express');
 const app = express();
 process.on('uncaughtException', function (err) {
@@ -5,18 +9,18 @@ process.on('uncaughtException', function (err) {
 });
 
 const { createProxyMiddleware } = require('http-proxy-middleware');
-// const fetch = require('node-fetch');
 const axios = require('axios');
 const cors = require('cors');
 const CircularJSON = require('circular-json');
 
+app.use(express.static(__dirname));
 app.use(express.json())
 app.use(cors());
 
-app.use('/apis', createProxyMiddleware({ target: 'http://localhost:8888', changeOrigin: true }));
+app.use('/apis', createProxyMiddleware({ target: 'http://localhost:8001', changeOrigin: true }));
 
 app.get("/", (req, res) => {
-    res.json({ status: "ok", data: "test" })
+    res.sendFile(path.join(__dirname, 'index.html'))
 })
 
 // Not used
@@ -33,6 +37,7 @@ app.get('/login', (req, res) => {
         })
 })
 
+// Get the current coordinates of each Unit at one point in time.
 app.get('/coordinate/:id/:sid', async (req, res) => {
     const id = req.params.id;
     const sid = req.params.sid;
@@ -48,7 +53,7 @@ app.get('/coordinate/:id/:sid', async (req, res) => {
         })
 })
 
-// Get SID
+// Get SID. Used to get Unit coordinate.
 app.get('/sid', async (req, res) => {
     const token = "ff9282894325f1a14f50c669d90b4d94B3B827535837E314D93DA8EA7F61AE310D571874";
     axios.get(`https://hst-api.wialon.com/wialon/ajax.html?svc=token/login&params={"token":"${token}"}`)
@@ -62,6 +67,7 @@ app.get('/sid', async (req, res) => {
         })
 })
 
+// Only used for testing.
 app.get('/api/test', (req, res) => {
     axios.get("https://jsonplaceholder.typicode.com/users")
         .then((data) => {
@@ -77,6 +83,6 @@ app.get('/api/test', (req, res) => {
 })
 
 
-app.listen(8888, () => {
-    console.log("App running 8000")
+app.listen(8001, () => {
+    console.log("App running 8001")
 })
