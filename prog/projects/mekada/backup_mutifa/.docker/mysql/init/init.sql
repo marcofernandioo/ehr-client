@@ -1,0 +1,3 @@
+-- Place your database dump here
+-- This runs automatically on first container start
+-- Example: source /docker-entrypoint-initdb.d/backup.sql
